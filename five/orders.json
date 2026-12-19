@@ -1,0 +1,88 @@
+{
+ "made": "2026-12-18 15:34 KST",
+ "close_date": "2026-12-17",
+ "model_krw": 40000000,
+ "model_usd": 28453.47,
+ "fee_pct": 0.25,
+ "items": [
+  {
+   "ticker": "QLD",
+   "shares": 8,
+   "avg": 80.3,
+   "value": 7027.76,
+   "cash": 6429.52,
+   "hold_pct": 8.5,
+   "orders": [
+    {
+     "side": "sell",
+     "kind": "LOC",
+     "qty": 4,
+     "price": 76.28,
+     "cond": "이상"
+    },
+    {
+     "side": "sell",
+     "kind": "LOC",
+     "qty": 4,
+     "price": 80.09,
+     "cond": "이상"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "ticker": "USD",
+   "shares": 0,
+   "avg": 0.0,
+   "value": 6823.28,
+   "cash": 6823.28,
+   "hold_pct": 0.0,
+   "orders": [
+    {
+     "side": "buy",
+     "kind": "LOC",
+     "qty": 14,
+     "price": 47.27,
+     "cond": "이하"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "ticker": "TECL",
+   "shares": 0,
+   "avg": 0.0,
+   "value": 7284.87,
+   "cash": 7284.87,
+   "hold_pct": 0.0,
+   "orders": [
+    {
+     "side": "buy",
+     "kind": "LOC",
+     "qty": 4,
+     "price": 95.65,
+     "cond": "이하"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "ticker": "SOXL",
+   "shares": 0,
+   "avg": 0.0,
+   "value": 7317.56,
+   "cash": 7317.56,
+   "hold_pct": 0.0,
+   "orders": [
+    {
+     "side": "buy",
+     "kind": "LOC",
+     "qty": 7,
+     "price": 47.8,
+     "cond": "이하"
+    }
+   ],
+   "note": ""
+  }
+ ]
+}
