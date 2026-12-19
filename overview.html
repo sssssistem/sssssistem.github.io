@@ -67,6 +67,13 @@
   .tl.five,.tl.bit{min-height:150px}
   .tl .st{font-size:18px}
 }
+.cfig{position:relative;height:200px}
+.cfig svg{position:absolute;inset:0;width:100%;height:100%}
+.cfig .g{stroke:var(--line)} .cfig .ax{fill:var(--faint);font:11px var(--mono)}
+.cfig .ln{fill:none;stroke:var(--accent);stroke-width:2.2} .cfig .l2{fill:none;stroke:var(--faint);stroke-width:1.6;stroke-dasharray:4 3}
+.clg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:2px 2px 8px}
+.clg i{display:inline-block;width:14px;height:0;border-top:2.2px solid var(--accent);vertical-align:middle;margin-right:5px}
+.clg i.b{border-top:1.6px dashed var(--faint)}
 </style>
 </head>
 <body>
@@ -128,6 +135,16 @@
   <p class="note">비중은 결과를 보고 고른 값이고, 같은 기간을 여러 번 시험했어요. 퇴근 후 5분의 최대 낙폭은 2026년 10월 이후 하락이에요. 빗각은 현물 시세로 계산해 펀딩비가 빠져 있어요.</p>
 </section>
 
+<section class="sec" aria-label="조합 비교 기록" id="cmpSec" hidden>
+  <div class="sec-h" style="flex-direction:column;align-items:flex-start"><h2 class="h2">새 조합 후보와 비교 (기록 중)</h2><p>지금 조합과 새 후보를 같은 날 100에서 시작해 매일 같이 기록해요. 실제 돈은 지금 조합으로만 움직여요.</p></div>
+  <div class="card">
+    <div class="clg"><span><i></i><b id="cNewN">새 후보</b></span><span><i class="b"></i><b id="cNowN">지금</b></span></div>
+    <div class="cfig"><svg id="svgC" role="img" aria-label="지금 조합과 새 후보 조합의 평가 곡선"></svg></div>
+    <p class="note" id="cNote" style="margin:6px 2px 0"></p>
+  </div>
+  <p class="note">새 후보: TIDE의 나스닥 칸을 Core Trend v4.9(TQQQ)로 바꾼 판 70% + v4.9 15% + 빗각 15%. 과거 시세 시험(2018.06~, 근사)에선 연 47% · 최대 낙폭 −17% · 샤프 2.1, 같은 방식으로 잰 지금 조합은 연 36% · −16% · 2.0이었어요. 몇 달 기록을 보고 바꿀지 정해요.</p>
+</section>
+
 <section class="sec" aria-label="실매매 기록">
   <div class="sec-h"><h2 class="h2">실매매 기록</h2><div class="chips" role="group" aria-label="전략 필터" id="filters"></div></div>
   <ol class="feed" id="feed"></ol>
@@ -173,12 +190,37 @@
     if (t) $("total").innerHTML = "실계좌 합계 <b>" + MD.pct(t.ret) + "</b> · 이번 달 <b>" + MD.pct(t.month) + "</b> · 최대 낙폭 <b>" + MD.pct(t.mdd) + "</b>" + (LIVE.updated ? " · " + MD.esc(LIVE.updated) + " 기준" : "");
   }
 
+  function cchart(A, B) {
+    var s = $("svgC"), Wd = s.clientWidth, H = s.clientHeight, pl = 40, pr = 12, pt = 12, pb = 24;
+    if (!Wd || A.length < 2) { s.innerHTML = ""; return; }
+    var all = A.concat(B).map(function (p) { return p[1]; }), lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+    if (hi - lo < 0.5) { hi += 0.5; lo -= 0.5; }
+    var n = A.length;
+    function x(i) { return pl + i * (Wd - pl - pr) / (n - 1); }
+    function y(v) { return pt + (hi - v) / (hi - lo) * (H - pt - pb); }
+    var g = [lo, (lo + hi) / 2, hi].map(function (t) { return '<line class="g" x1="' + pl + '" x2="' + (Wd - pr) + '" y1="' + y(t) + '" y2="' + y(t) + '"/><text class="ax" x="' + (pl - 6) + '" y="' + (y(t) + 4) + '" text-anchor="end">' + Math.round(t * 10) / 10 + "</text>"; }).join("");
+    g += [0, n - 1].map(function (i) { return '<text class="ax" x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="' + (i ? "end" : "start") + '">' + MD.md(A[i][0]) + "</text>"; }).join("");
+    g += '<polyline class="l2" points="' + B.map(function (p, i) { return x(i) + "," + y(p[1]); }).join(" ") + '"/>';
+    g += '<polyline class="ln" points="' + A.map(function (p, i) { return x(i) + "," + y(p[1]); }).join(" ") + '"/>';
+    s.innerHTML = g;
+  }
+  function combo(c) {
+    if (!c || !c.now || !c.new || (c.new.curve || []).length < 2) return;
+    $("cmpSec").hidden = false;
+    $("cNewN").textContent = "새 후보 · " + c.new.name; $("cNowN").textContent = "지금 · " + c.now.name;
+    var A = c.new.curve, B = c.now.curve, a = A[A.length - 1][1], b = B[B.length - 1][1];
+    $("cNote").textContent = MD.md(c.start) + " = 100 · " + MD.md(c.asof) + " 기준 새 후보 " + a.toFixed(1) + " · 지금 " + b.toFixed(1) + " (차이 " + (a - b >= 0 ? "+" : "") + (a - b).toFixed(1) + ") · 주 1회 점";
+    function draw() { cchart(A, B); }
+    draw(); window.addEventListener("resize", draw);
+  }
+
   feed();
   MD.json("data/live/summary.json").then(function (x) { LIVE = x; live(); feed(); }).catch(function () {});
   MD.json("tide/public.json").then(function (x) {
     var Wk = x.weeks || [], last = Wk[Wk.length - 1] || { value: 100 }, r = last.value - 100;
     $("tRet").textContent = MD.pct(r);
     $("tSince").textContent = "모의매매 누적 · " + MD.md(x.start) + " 시작";
+    combo(x.combo_live);
     var A = x.alpha;
     if (A) {
       $("aTile").hidden = false;
