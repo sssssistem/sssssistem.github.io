@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>적립식 · 시스템 트레이딩</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="시스템 트레이딩">
+<meta property="og:title" content="적립식 · 시스템 트레이딩">
+<meta property="og:description" content="시장이 눌렸을 때 노는 돈으로 QLD·구글·스페이스X를 조금씩 모으는 적립식 모의 기록.">
+<meta property="og:image" content="https://sssssistem.github.io/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://sssssistem.github.io/accum.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="시장이 눌렸을 때 노는 돈으로 QLD·구글·스페이스X를 조금씩 모으는 적립식 모의 기록.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=1225c">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="시스템 트레이딩">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script src="assets/site.js?v=1225c"></script>
+<style>
+.tw{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{font-size:12.5px;font-weight:700;color:var(--faint);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td{padding:9px 10px;border-bottom:1px solid var(--line)}
+table.t tr:last-child td{border-bottom:0}
+table.t td.n,table.t th.n{text-align:right;font-family:var(--mono);white-space:nowrap}
+.up{color:var(--bad)} .dn{color:var(--down)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:720px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{padding:14px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.tile span{display:block;font-size:13px;color:var(--muted)}
+.tile b{display:block;font-size:22px;margin-top:4px}
+.tile small{color:var(--muted)}
+.jar{display:flex;flex-direction:column;gap:10px}
+.jar .top{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+.jar .top b{color:var(--ink)}
+.jar .bar{height:14px;border-radius:999px;background:var(--sunk);overflow:hidden}
+.jar .bar i{display:block;height:100%;min-width:6px;border-radius:999px;background:var(--accent)}
+.mix{display:flex;flex-direction:column}
+.mix div{display:grid;grid-template-columns:minmax(0,1fr) 52px 68px;gap:10px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.mix div:last-child{border-bottom:0}
+.mix b{font-family:var(--mono);text-align:right}
+.mix small{color:var(--muted);text-align:right;font-size:13px}
+.howto{margin:0;padding-left:20px;line-height:1.85;font-size:14.5px}
+</style>
+</head>
+<body>
+<main class="page" style="gap:28px">
+
+<section class="hero2">
+  <h1 class="h1">적립식</h1>
+  <p class="lede">시장이 눌렸을 때, 다른 전략이 쉬는 돈으로 조금씩 모아요.</p>
+  <div class="say"><img src="assets/c_accum.webp?v=1225c" alt="차곡곡 주임" width="84" height="84"><div aria-live="polite"><b id="sayB">모은 돈을 확인하고 있어요</b><small id="sayS"></small></div></div>
+</section>
+
+<section class="sec" aria-label="지금 상태">
+  <div class="sec-h" style="flex-direction:column;align-items:flex-start"><h2 class="h2">지금 상태</h2><p class="note" id="base">불러오는 중…</p></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="card jar" id="jar" hidden><div class="top"><span>모은 원금 <b class="num" id="jP"></b></span><span>한도 <b class="num" id="jC"></b></span></div><div class="bar" role="img" id="jBar"><i></i></div></div>
+</section>
+
+<section class="sec" aria-label="모으는 종목">
+  <div class="sec-h" style="flex-direction:column;align-items:flex-start"><h2 class="h2">무엇을 모으나</h2><p>살 때마다 이 비율로 나눠 담아요. 오른쪽은 지금 계좌에서 차지하는 몫이에요.</p></div>
+  <div class="card mix" id="mix"></div>
+</section>
+
+<section class="sec" aria-label="모은 기록">
+  <div class="sec-h" style="flex-direction:column;align-items:flex-start"><h2 class="h2">모은 기록</h2><p>최근 20번. 금액 대신 계좌에서 차지하는 비율로 적어요.</p></div>
+  <div class="card tw" id="log"></div>
+</section>
+
+<section class="sec" aria-label="어떻게 모으나">
+  <div class="sec-h" style="flex-direction:column;align-items:flex-start"><h2 class="h2">어떻게 모으나</h2></div>
+  <div class="card"><ol class="howto">
+    <li>QQQ가 1년 평균선(50주선) 아래로 2주 연속 끝나면 모으기 시작해요. 위로 2주 연속 끝나면 멈춰요.</li>
+    <li>모으는 때에는 매주 첫 거래일에 계좌의 2%씩 사요. QQQ가 하루에 3% 넘게 빠지면 다음 날 2%를 더 사요.</li>
+    <li>넣은 원금은 계좌의 20%까지만이에요. 더 빠져도 한도를 넘겨 사지 않아요.</li>
+    <li>다른 전략이 쉬는 동안 노는 돈으로만 사요. 그 전략이 돈을 쓰면 모자란 만큼 팔아요.</li>
+  </ol></div>
+</section>
+
+<section class="rules" aria-label="참고">
+  <div><b>과거 시험에서는</b><span>70 · 15 · 15 조합에 얹으면 연수익이 3~4%p 늘고 최대 낙폭은 1~2%p 깊어졌어요(2018.06~2026.11). 2022년처럼 오래 빠진 해에는 안 했을 때보다 9~11%p 나빴어요.</span></div>
+  <div><b>아직 모의 기록이에요</b><span>2026년 12월 24일부터 규칙대로 적고 있어요. 스페이스X는 2026년 6월에 상장해 과거 시험이 거의 없고, 구글은 지난 성적을 아는 상태에서 고른 종목이에요.</span></div>
+  <div><b>투자 권유가 아니에요</b><span>규칙과 모의 기록을 보여줄 뿐이에요. QLD는 하루 등락의 2배로 움직여 손실도 빠르게 커질 수 있어요.</span></div>
+</section>
+</main>
+<script>
+(function () {
+  var e = MD.esc, $ = function (id) { return document.getElementById(id); };
+  function p1(v) { return (Math.round(v * 10) / 10) + "%"; }
+  MD.json("tide/public.json").then(function (d) {
+    var A = d.accum;
+    if (!A) { $("base").textContent = "아직 적립식 기록이 없어요."; MD.say("첫 기록을 기다리는 중이에요"); return; }
+    var last = (A.log || [])[A.log.length - 1];
+    MD.say(A.pit ? "지금은 모으는 때예요" : "지금은 새로 안 사고 지켜봐요", last ? MD.md(last[0]) + " " + last[1] + " " + last[2] + "%" : "아직 산 게 없어요");
+    $("base").textContent = MD.md(A.d) + " 종가 기준 · 모의 기록 · " + A.start.replace(/-/g, ".") + "부터";
+    var c = A.ret > 0 ? "up" : A.ret < 0 ? "dn" : "";
+    $("tiles").innerHTML = [["지금", A.pit ? "모으는 때" : "쉬는 때", A.pit ? "QQQ가 1년 평균선 아래" : "QQQ가 1년 평균선 위"], ["모은 돈 대비", A.ret ? MD.pct(A.ret) : "0.0%", "산 값과 지금 값 비교", c], ["지금 값", p1(A.value), "계좌에서 차지하는 몫"], ["QQQ 고점 대비", MD.pct(A.dd), "최근 1년 고점"]].map(function (t) { return '<div class="tile"><span>' + t[0] + '</span><b class="num ' + (t[3] || "") + '">' + e(t[1]) + "</b><small>" + t[2] + "</small></div>"; }).join("");
+    $("jar").hidden = false; $("jP").textContent = p1(A.principal); $("jC").textContent = A.cap + "%";
+    $("jBar").setAttribute("aria-label", "한도 " + A.cap + "% 가운데 " + p1(A.principal) + " 모음"); $("jBar").firstChild.style.width = Math.min(100, A.principal / A.cap * 100) + "%";
+    $("mix").innerHTML = A.mix.map(function (m) { return "<div><span>" + e(m.name) + "</span><b>" + m.w + "%</b><small>" + (Math.round(m.v * 100) / 100) + "%</small></div>"; }).join("");
+    var L = (A.log || []).slice().reverse();
+    $("log").innerHTML = L.length ? '<table class="t"><thead><tr><th>날짜</th><th>구분</th><th>까닭</th><th class="n">계좌 대비</th></tr></thead><tbody>' + L.map(function (x) { return "<tr><td>" + e(x[0].replace(/-/g, ".")) + '</td><td class="' + (x[1] === "매수" ? "up" : "dn") + '">' + e(x[1]) + "</td><td>" + e(x[3]) + '</td><td class="n">' + x[2] + "%</td></tr>"; }).join("") + "</tbody></table>" : '<p class="note">아직 산 기록이 없어요.</p>';
+  }).catch(function () { $("base").textContent = "아직 데이터가 없어요."; });
+})();
+</script>
+</body>
+</html>

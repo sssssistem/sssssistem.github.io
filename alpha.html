@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALPHA · 시스템 트레이딩</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="시스템 트레이딩">
+<meta property="og:title" content="ALPHA · 시스템 트레이딩">
+<meta property="og:description" content="직접 만든 TQQQ 일봉 전략 ALPHA의 비중·매매 기록과 과거 시험 결과.">
+<meta property="og:image" content="https://sssssistem.github.io/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://sssssistem.github.io/alpha.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="직접 만든 TQQQ 일봉 전략 ALPHA의 비중·매매 기록과 과거 시험 결과.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=1225c">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="시스템 트레이딩">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script src="assets/site.js?v=1225c"></script>
+<style>
+.fig{position:relative;height:220px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .g{stroke:var(--line)} .fig .ax{fill:var(--faint);font:11px var(--mono)} .fig .ln{fill:none;stroke:var(--accent);stroke-width:2.2} .fig .ar{fill:var(--accent-soft)} .fig .dt{fill:var(--accent)}
+.tw{overflow-x:auto}
+.search{position:relative}
+.search input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:14px 18px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink)}
+.search input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.sugg{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:16px;max-height:320px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.sugg li{padding:10px 12px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.sugg li:hover,.sugg li[aria-selected="true"]{background:var(--sunk)}
+.sugg small{color:var(--muted)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{font-size:12.5px;font-weight:700;color:var(--faint);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td{padding:9px 10px;border-bottom:1px solid var(--line)}
+table.t tr:last-child td{border-bottom:0}
+table.t td.n,table.t th.n{text-align:right;font-family:var(--mono);white-space:nowrap}
+.up{color:var(--bad)} .dn{color:var(--down)}
+.locks{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.locks button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;padding:12px 2px;border:0;border-bottom:1px solid var(--line);background:none;font:500 15px var(--sans);color:var(--ink);text-align:left;cursor:pointer}
+.locks button svg{flex:none;color:var(--muted)}
+.locks button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lockmsg{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:14px;background:var(--accent-soft);color:var(--accent-ink);font-size:14px;margin-top:10px}
+.beta{display:inline-block;vertical-align:middle;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);margin-left:6px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:720px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{padding:14px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.tile span{display:block;font-size:13px;color:var(--muted)}
+.tile b{display:block;font-size:22px;margin-top:4px}
+.tile small{color:var(--muted)}
+.h3s{font-size:16px;margin:10px 0 0}
+.cand{margin:0;padding-left:20px;line-height:1.8}
+.cand li small{color:var(--muted)}
+.fig2{position:relative;height:260px}
+.fig2 svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .l2,.fig2 .l2{fill:none;stroke:var(--faint);stroke-width:1.6;stroke-dasharray:4 3}
+.fig2 .g{stroke:var(--line)} .fig2 .ax{fill:var(--faint);font:11px var(--mono)} .fig2 .ln{fill:none;stroke:var(--accent);stroke-width:2.2}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:2px 2px 8px}
+.lg i{display:inline-block;width:18px;height:0;border-top:2.4px solid var(--accent);vertical-align:middle;margin-right:6px}
+.lg i.b{border-top:2px dashed var(--faint)}
+.steps{margin:0;padding-left:20px;line-height:1.85;font-size:14.5px}
+</style>
+</head>
+<body>
+<main class="page" style="gap:28px">
+
+<section class="hero2">
+  <h1 class="h1">ALPHA</h1>
+  <p class="lede">추세가 살아날 때 TQQQ를 사고, 꺾이면 쉬어요.</p>
+  <div class="say"><img src="assets/c_alpha.webp" alt="알파 수석연구원" width="84" height="84"><div aria-live="polite"><b id="sayB">오늘 비중을 확인하고 있어요</b><small id="sayS"></small></div></div>
+</section>
+
+<section class="sec" aria-label="지금 상태">
+  <div class="sec-h" style="flex-direction:column;align-items:flex-start"><h2 class="h2">지금 상태</h2><p class="note" id="aBase">불러오는 중…</p></div>
+  <div class="tiles" id="aTiles"></div>
+  <div class="card" id="aNext"></div>
+</section>
+
+<section class="sec" aria-label="계좌 곡선">
+  <div class="sec-h" style="flex-direction:column;align-items:flex-start"><h2 class="h2">ALPHA 계좌 vs TQQQ 들고 있기</h2><p class="note" id="cBase"></p></div>
+  <div class="tiles" id="cTiles"></div>
+  <div class="card"><div class="lg"><span><i></i>ALPHA 계좌</span><span><i class="b"></i>TQQQ 계속 보유</span></div><div class="fig2"><svg id="svgA" role="img" aria-label="ALPHA 계좌와 TQQQ 보유 주간 곡선, 로그 눈금"></svg></div><p class="note" style="margin:6px 2px 0">세로 눈금은 로그(같은 간격 = 같은 배수)예요.</p></div>
+</section>
+
+<section class="sec" aria-label="매매 기록">
+  <div class="sec-h" style="flex-direction:column;align-items:flex-start"><h2 class="h2">매매 기록</h2><p>체결한 날과 가격, 체결 전후 TQQQ 비중이에요. 최근 20번. 2026년 12월 1일 전은 규칙을 과거 시세에 돌린 기록이에요.</p></div>
+  <div class="card tw" id="fills"></div>
+</section>
+
+<section class="sec" aria-label="그림자 장부 비교">
+  <div class="sec-h" style="flex-direction:column;align-items:flex-start"><h2 class="h2">TIDE 본판 vs ALPHA를 넣은 TIDE</h2><p>TIDE의 나스닥 칸만 ALPHA로 바꾼 판을 같은 날 100에서 시작해 같이 기록해요.</p></div>
+  <div class="card"><div class="lg"><span><i></i>ALPHA를 넣은 TIDE</span><span><i class="b"></i>TIDE 본판</span></div><div class="fig"><svg id="svgP" role="img" aria-label="TIDE 본판과 ALPHA를 넣은 TIDE 주간 평가 곡선"></svg></div><p class="note" id="pNote" style="margin:6px 2px 0"></p></div>
+</section>
+
+<section class="sec" aria-label="어떻게 움직이나">
+  <div class="sec-h" style="flex-direction:column;align-items:flex-start"><h2 class="h2">어떻게 움직이나</h2></div>
+  <div class="card"><ol class="steps">
+    <li>미국장 종가가 확정되면 그날 신호가 나와요. 매수·매도 예고는 텔레그램 채널로도 보내요.</li>
+    <li>체결은 다음 미국장 시가로 계산해요. 나눠 사고, 크게 오르면 일부를 익절하고, 추세가 꺾이면 전부 팔아요.</li>
+    <li>오를 자리가 아니면 며칠이든 몇 주든 현금으로 쉬어요. 세부 규칙은 공개하지 않아요.</li>
+    <li>2026년 12월 24일부터 ALPHA는 직접 만든 전략이에요. 그전에 이 탭에 있던 ALPHA는 다른 신호라서 숫자가 이어지지 않아요.</li>
+  </ol></div>
+</section>
+
+<section class="rules" aria-label="참고">
+  <div><b>과거 기록의 한계</b><span>곡선은 지금 규칙을 과거 시세에 돌린 값이에요. 규칙을 같은 과거를 보며 다듬었기 때문에 실제로는 이보다 낮게 봐야 해요. 매일 기록은 2026년 12월 1일부터예요.</span></div>
+  <div><b>투자 권유가 아니에요</b><span>신호와 모의 기록을 보여줄 뿐이에요. 레버리지 ETF는 손실이 빠르게 커질 수 있어요.</span></div>
+</section>
+</main>
+<script>
+(function () {
+  var e = MD.esc;
+  function cls(v) { return v > 0 ? "up" : v < 0 ? "dn" : ""; }
+  function tiles(id, T) { document.getElementById(id).innerHTML = T.map(function (t) { return '<div class="tile"><span>' + t[0] + '</span><b class="num ' + (t[3] || "") + '">' + e(String(t[1])) + "</b><small>" + t[2] + "</small></div>"; }).join(""); }
+  function chart(svgId, A, B, logy) {
+    var s = document.getElementById(svgId), Wd = s.clientWidth, H = s.clientHeight, pl = 46, pr = 14, pt = 14, pb = 26;
+    if (!Wd || A.length < 2) { s.innerHTML = ""; return; }
+    var f = logy ? Math.log : function (v) { return v; };
+    var all = A.map(function (p) { return p[1]; }).concat(B.map(function (p) { return p[1]; })).filter(function (v) { return v > 0; });
+    var lo = f(Math.min.apply(null, all)), hi = f(Math.max.apply(null, all)); if (hi - lo < 1e-9) { hi += 1; lo -= 1; }
+    var n = A.length;
+    function x(i) { return pl + i * (Wd - pl - pr) / (n - 1); }
+    function y(v) { return pt + (hi - f(v)) / (hi - lo) * (H - pt - pb); }
+    var ticks = [];
+    if (logy) { for (var k = Math.floor(Math.log10(Math.exp(lo))); k <= Math.ceil(Math.log10(Math.exp(hi))); k++) { var t = Math.pow(10, k); if (f(t) >= lo - 1e-9 && f(t) <= hi + 1e-9) ticks.push(t); } if (ticks.length < 2) ticks = [Math.exp(lo), Math.exp(hi)]; }
+    else ticks = [lo, (lo + hi) / 2, hi];
+    var g = ticks.map(function (t) { return '<line class="g" x1="' + pl + '" x2="' + (Wd - pr) + '" y1="' + y(t) + '" y2="' + y(t) + '"/><text class="ax" x="' + (pl - 6) + '" y="' + (y(t) + 4) + '" text-anchor="end">' + (t >= 1000 ? Math.round(t).toLocaleString() : Math.round(t * 10) / 10) + "</text>"; }).join("");
+    var yrs = {}; A.forEach(function (p, i) { var yy = p[0].slice(0, 4); if (!(yy in yrs)) yrs[yy] = i; });
+    var yk = Object.keys(yrs), step = Math.ceil(yk.length / 7);
+    g += yk.filter(function (_, j) { return j % step === 0; }).map(function (yy) { return '<text class="ax" x="' + x(yrs[yy]) + '" y="' + (H - 6) + '" text-anchor="middle">' + (n > 60 ? yy : MD.md(A[yrs[yy]][0])) + "</text>"; }).join("");
+    if (B.length > 1) g += '<polyline class="l2" points="' + B.map(function (p, i) { return x(i) + "," + y(p[1]); }).join(" ") + '"/>';
+    g += '<polyline class="ln" points="' + A.map(function (p, i) { return x(i) + "," + y(p[1]); }).join(" ") + '"/>';
+    s.innerHTML = g;
+  }
+  MD.json("tide/public.json").then(function (d) {
+    try { var S_ = d.alpha, F_ = ((d.alpha_hist || {}).fills || [])[0];
+      if (S_) MD.say(S_.next ? "다음 장 시작 때 " + (S_.next === "buy" ? "사요" : "팔아요") : S_.in_pos ? "TQQQ " + Math.round(S_.w) + "% 들고 있어요" : "지금은 현금으로 쉬어요", (S_.in_pos && S_.avg ? "평단 $" + S_.avg : "신호를 기다리는 중") + (F_ ? " · " + MD.md(F_.d) + " " + F_.kind : "")); } catch (x) {}
+    var AL = d.alpha, HS = d.alpha_hist;
+    if (!AL) { document.getElementById("aBase").textContent = "아직 ALPHA 데이터가 없어요."; return; }
+    document.getElementById("aBase").textContent = MD.md(AL.d) + " 종가 기준 · 모의 기록 · " + d.made + " 계산";
+    tiles("aTiles", [["TQQQ 비중" + (AL.est ? " (추정)" : ""), AL.w + "%", AL.in_pos ? "보유 중" : "현금으로 기다리는 중"], ["평단", AL.avg == null ? "—" : AL.avg, "TQQQ 달러"], ["고점 대비", MD.pct(AL.dd), "ALPHA 계좌", cls(AL.dd)], ["최근 한 달", MD.pct(AL.ret30), "ALPHA 계좌", cls(AL.ret30)]]);
+    var R = (AL.recent || []).slice().reverse();
+    document.getElementById("aNext").innerHTML = '<p class="note" style="padding:4px 2px;margin:0">' + (R.length ? (AL.next ? "<b>다음 미국장 시가에 " + (AL.next === "buy" ? "매수" : "매도") + " 예정</b><br>" : "") + "최근 예고: " + R.map(function (x) { return MD.md(x.d) + " " + (x.type === "buy" ? "매수" : "매도") + " (종가 " + x.c + ")"; }).map(e).join(" · ") : "아직 매수·매도 예고가 없어요.") + "</p>";
+    if (HS) {
+      var S = HS.stat || {};
+      document.getElementById("cBase").textContent = String(S.since || "").replace(/-/g, ".") + "부터 주간 · 시작 100";
+      tiles("cTiles", [["ALPHA 연 수익", MD.pct(S.cagr), "같은 기간", cls(S.cagr)], ["ALPHA 최대 낙폭", MD.pct(S.mdd), "고점 대비", "dn"], ["TQQQ 연 수익", MD.pct(S.q_cagr), "계속 보유", cls(S.q_cagr)], ["TQQQ 최대 낙폭", MD.pct(S.q_mdd), "고점 대비", "dn"]]);
+      var CA = (HS.curve || []).map(function (c) { return [c[0], c[1]]; }), CQ = (HS.curve || []).map(function (c) { return [c[0], c[2]]; });
+      var F = (HS.fills || []).slice(0, 20);
+      document.getElementById("fills").innerHTML = F.length ? '<table class="t"><thead><tr><th>체결일</th><th>구분</th><th class="n">체결가</th><th class="n">비중</th></tr></thead><tbody>' + F.map(function (f) { return "<tr><td>" + f.d.replace(/-/g, ".") + '</td><td class="' + (f.kind === "매수" || f.kind === "추가 매수" ? "up" : "dn") + '">' + f.kind + '</td><td class="n">' + f.c + '</td><td class="n">' + f.wb + "% → " + f.wa + "%</td></tr>"; }).join("") + "</tbody></table>" : '<p class="note">기록이 없어요.</p>';
+    }
+    var P = (d.alpha_shadow || []).map(function (w) { return [w.date, w.value]; }), M = (d.weeks || []).map(function (w) { return [w.date, w.value]; });
+    var pl = P.length ? P[P.length - 1][1] : null, ml = M.length ? M[M.length - 1][1] : null;
+    document.getElementById("pNote").textContent = P.length ? "ALPHA를 넣은 TIDE " + pl + " · 본판 " + ml + " (시작 100)" : "기록이 쌓이는 중이에요.";
+    function drawAll() { if (HS) chart("svgA", CA, CQ, true); chart("svgP", P, M.slice(-P.length), false); }
+    drawAll(); window.addEventListener("resize", drawAll);
+  }).catch(function () { document.getElementById("aBase").textContent = "아직 데이터가 없어요."; });
+})();
+</script>
+</body>
+</html>

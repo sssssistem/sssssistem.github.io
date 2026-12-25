@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시스템 트레이딩 · 투자전략실</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="시스템 트레이딩">
+<meta property="og:title" content="시스템 트레이딩 · 투자전략실">
+<meta property="og:description" content="투자전략실 직원 여덟 명과 대화하며 매일 갱신되는 공개 운용 기록과 시장 브리핑을 확인해 보세요.">
+<meta property="og:image" content="https://sssssistem.github.io/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://sssssistem.github.io/home.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="투자전략실 직원 여덟 명과 대화하며 매일 갱신되는 공개 운용 기록과 시장 브리핑을 확인해 보세요.">
+<link rel="stylesheet" href="assets/site.css?v=1225c">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="시스템 트레이딩">
+<script src="assets/site.js?v=1225c"></script>
+<style>
+body{background:var(--panel)}
+.hn [data-theme-slot]{display:inline-flex}
+@media (max-width:480px){.hn .in{gap:14px;padding:0 14px}.hn .b{font-size:15px}}
+</style>
+</head>
+<body data-plain>
+<header class="hn"><div class="in">
+  <a class="b" href="home.html">시스템 트레이딩</a>
+  <a href="market.html">시장</a>
+  <a href="overview.html">운용</a>
+  <span data-theme-slot></span>
+</div></header>
+
+
+<section aria-label="투자전략실 체험">
+  <iframe id="office-preview" title="직원들과 대화하는 투자전략실 · 공개 운용 기록" style="display:block;width:100%;height:920px;border:0" src="office/index.html?v=1226a"></iframe>
+</section>
+<script>
+(function () {
+  const office = document.getElementById('office-preview');
+  window.addEventListener('message', function (event) {
+    if (event.origin !== location.origin || event.source !== office.contentWindow) return;
+    const height = event.data && event.data.officeHeight;
+    if (Number.isInteger(height) && height > 200 && height < 5000) office.style.height = height + 'px';
+  });
+  // 아래 안내문 바탕·글자색을 사무실 화면(낮·밤)과 맞춤
+  function tone() {
+    try {
+      const b = office.contentDocument.body, c = getComputedStyle(b);
+      document.body.style.background = c.backgroundColor;
+      document.querySelector('.foot2').style.color = c.getPropertyValue('--sub');
+    } catch (e) {}
+  }
+  office.addEventListener('load', function () {
+    tone();
+    try { new MutationObserver(tone).observe(office.contentDocument.body, {attributes: true, attributeFilter: ['class', 'style']}); } catch (e) {}
+  });
+})();
+</script>
+<footer class="foot2">규칙으로 계산한 정보이며 투자 권유가 아니에요. 원금 손실이 날 수 있고, 개별 투자 상담은 하지 않아요.</footer>
+</body>
+</html>

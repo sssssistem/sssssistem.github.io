@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한눈에 · 시스템 트레이딩</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="시스템 트레이딩">
+<meta property="og:title" content="한눈에 · 시스템 트레이딩">
+<meta property="og:description" content="TIDE · 퇴근 후 5분 · 빗각 파이널 · ALPHA · 적립식, 다섯 전략의 오늘 상태와 운용 비중, 실제 매매 기록.">
+<meta property="og:image" content="https://sssssistem.github.io/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://sssssistem.github.io/overview.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="TIDE · 퇴근 후 5분 · 빗각 파이널 · ALPHA · 적립식, 다섯 전략의 오늘 상태와 운용 비중, 실제 매매 기록.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=1225c">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="시스템 트레이딩">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script src="assets/site.js?v=1225c"></script>
+<style>
+.today{display:flex;flex-direction:column;gap:6px}
+.today h1{font-size:clamp(24px,6vw,30px);font-weight:700;letter-spacing:-.5px;line-height:1.3}
+.today p{color:var(--muted);font-size:15px}
+.board{display:grid;gap:10px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tl{border-radius:20px;padding:18px;min-height:176px;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);min-width:0;background:var(--t)}
+.tl:hover{filter:brightness(.97);color:var(--ink)}
+.tl:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tl .nm{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:700;font-size:16px;white-space:nowrap}
+.tl .nm span{font-variant-numeric:tabular-nums;font-size:13px;font-weight:600;color:var(--muted)}
+.tl .v{margin-top:auto;font-size:28px;font-weight:700;letter-spacing:-.8px;line-height:1.2;font-variant-numeric:tabular-nums}
+.tl .k{font-size:13px;color:var(--muted);line-height:1.5}
+.tl.tide{--t:var(--t-tide)}.tl.five{--t:var(--t-five)}.tl.bit{--t:var(--t-bit)}.tl.alp{--t:var(--t-alp)}.tl.acc{--t:var(--t-acc)}
+.wbar{display:flex;gap:3px;height:8px;margin-top:14px}.wbar i{border-radius:4px}
+.after{font-size:13.5px;color:var(--muted);line-height:1.6}
+.after b{color:var(--ink)}
+.bt{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+.bt th{font-size:12.5px;font-weight:500;color:var(--muted);text-align:right;padding:0 0 8px}
+.bt th+th,.bt td+td{padding-left:14px;white-space:nowrap}
+.bt th:first-child,.bt td:first-child{text-align:left}
+.bt td{padding:12px 0;border-top:1px solid var(--line);text-align:right}
+.bt td:first-child{font-weight:700}
+.bt td small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.bt tr.sum td{border-top:2px solid var(--ink);font-weight:700}
+.bt .sw{width:10px;height:10px;border-radius:3px;margin-right:8px}
+@media (max-width:640px){
+  .board{grid-template-columns:1fr 1fr}
+  .tl{min-height:158px;padding:16px}
+  .tl.acc{grid-column:1/-1;min-height:120px}
+}
+.cfig{position:relative;height:200px}
+.cfig svg{position:absolute;inset:0;width:100%;height:100%}
+.cfig .g{stroke:var(--line)} .cfig .ax{fill:var(--faint);font:11px var(--mono)}
+.cfig .ln{fill:none;stroke:var(--accent);stroke-width:2.2} .cfig .l2{fill:none;stroke:var(--faint);stroke-width:1.6;stroke-dasharray:4 3}
+.clg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:2px 2px 8px}
+.clg i{display:inline-block;width:14px;height:0;border-top:2.2px solid var(--accent);vertical-align:middle;margin-right:5px}
+.clg i.b{border-top:1.6px dashed var(--faint)}
+</style>
+</head>
+<body>
+<main class="page" style="gap:36px">
+
+<section class="today">
+  <h1 id="day">오늘</h1>
+  <p>자금은 세 전략에 70 · 15 · 15로 나눠요. ALPHA와 적립식은 기록만 하고 있어요.</p>
+</section>
+
+<section aria-label="전략별 오늘 상태" style="display:flex;flex-direction:column;gap:12px">
+  <div class="wbar" aria-hidden="true"><i style="flex:70;background:var(--b-tide)"></i><i style="flex:15;background:var(--b-five)"></i><i style="flex:15;background:var(--b-bit)"></i></div>
+  <div class="board">
+    <a class="tl tide" href="tide.html"><div class="nm">TIDE<span>70%</span></div><div class="v" id="tRet">—</div><div class="k" id="tSince">모의매매 누적</div></a>
+    <a class="tl five" href="five.html"><div class="nm">퇴근 후 5분<span>15%</span></div><div class="v" id="fState">주문표</div><div class="k" id="fFoot">미국 레버리지 ETF</div></a>
+    <a class="tl bit" href="bitgak.html"><div class="nm">빗각 파이널<span>15%</span></div><div class="v" id="bState">—</div><div class="k" id="bFoot">BTC 선물</div></a>
+    <a class="tl alp" href="alpha.html"><div class="nm">ALPHA<span>기록 중</span></div><div class="v" id="aState">—</div><div class="k" id="aFoot">TQQQ 비중</div></a>
+    <a class="tl acc" href="accum.html"><div class="nm">적립식<span>기록 중</span></div><div class="v" id="cState">—</div><div class="k" id="cFoot">노는 돈으로 모으기</div></a>
+  </div>
+  <p class="after" id="total">퇴근 후 5분과 빗각은 실계좌를 연결하면 수익률이 매일 자동으로 채워져요.</p>
+</section>
+
+<section class="sec" aria-label="과거 시험 결과">
+  <div class="sec-h" style="flex-direction:column;align-items:flex-start"><h2 class="h2">과거 시세로 시험한 결과</h2><p>규칙을 2018년 이후 시세에 그대로 돌린 값이에요. 앞으로의 수익을 약속하지 않고, 실제는 이보다 낮게 봐야 해요.</p></div>
+  <div class="card"><table class="bt">
+    <thead><tr><th>전략</th><th>연수익</th><th>최대 낙폭</th><th>샤프</th></tr></thead>
+    <tbody>
+      <tr><td><span class="sw" style="background:var(--t-tide);border:1px solid var(--line)"></span>TIDE<small>4개 시장 · 1.5판 · 2018~</small></td><td>29%</td><td>−20%</td><td>1.4</td></tr>
+      <tr><td><span class="sw" style="background:var(--t-five);border:1px solid var(--line)"></span>퇴근 후 5분<small>손매매 수수료 0.07% · 2018.06~</small></td><td>42%</td><td>−44%</td><td>1.3</td></tr>
+      <tr><td><span class="sw" style="background:var(--t-bit);border:1px solid var(--line)"></span>빗각 파이널<small>BTC 4시간봉 · 배율 최대 2.5배 · 2018~</small></td><td>48%</td><td>−34%</td><td>1.3</td></tr>
+      <tr class="sum"><td>70 · 15 · 15로 합치면<small>매월 비중 다시 맞춤 · 2018.06~</small></td><td>38%</td><td>−16%</td><td>1.9</td></tr>
+      <tr><td><span class="sw" style="background:var(--t-alp);border:1px solid var(--line)"></span>ALPHA<small>TQQQ 일봉 · 기록 중 · 2018~</small></td><td>53%</td><td>−35%</td><td>1.2</td></tr>
+    </tbody>
+  </table></div>
+  <div class="card" style="margin-top:12px"><table class="bt">
+    <thead><tr><th>TIDE 비중<small>나머지는 5분·빗각 반씩</small></th><th>연수익</th><th>최대 낙폭</th><th>샤프</th></tr></thead>
+    <tbody>
+      <tr class="sum"><td>70% (지금)<small>5분 15 · 빗각 15</small></td><td>38%</td><td>−16%</td><td>1.9</td></tr>
+      <tr><td>80%<small>5분 10 · 빗각 10</small></td><td>36%</td><td>−17%</td><td>1.8</td></tr>
+      <tr><td>90%<small>5분 5 · 빗각 5</small></td><td>34%</td><td>−19%</td><td>1.6</td></tr>
+      <tr><td>100%<small>TIDE만</small></td><td>32%</td><td>−20%</td><td>1.5</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">세 전략이 서로 다르게 움직여서, 섞을수록 낙폭이 줄고 수익은 늘었어요(2018.06 ~ 2026.11, 매월 비중 다시 맞춤).</p>
+  <p class="note"><b>2026년 12월 25일에 숫자를 낮춰 고쳤어요.</b> 전에는 지금 남아 있는 종목만으로 TIDE를 시험해서 실제보다 좋게 나왔어요(TIDE 연 40%, 합친 결과 연 47%). 이제 순위에서 밀리거나 사라진 종목까지 넣은 값이에요.</p>
+  <p class="note">비중은 결과를 보고 고른 값이고, 같은 기간을 여러 번 시험했어요. 퇴근 후 5분의 최대 낙폭은 2026년 10월 이후 하락이에요. 빗각 한 줄은 현물 시세라 펀딩비가 빠져 있고, 합친 결과에는 펀딩비를 넣었어요.</p>
+</section>
+
+<section class="sec" aria-label="조합 비교 기록" id="cmpSec" hidden>
+  <div class="sec-h" style="flex-direction:column;align-items:flex-start"><h2 class="h2">새 조합 후보와 비교 (기록 중)</h2><p>지금 조합과 새 후보를 같은 날 100에서 시작해 매일 같이 기록해요. TIDE가 모의매매라 두 조합 모두 기록용이에요.</p></div>
+  <div class="card">
+    <div class="clg"><span><i></i><b id="cNewN">새 후보</b></span><span><i class="b"></i><b id="cNowN">지금</b></span></div>
+    <div class="cfig"><svg id="svgC" role="img" aria-label="지금 조합과 새 후보 조합의 평가 곡선"></svg></div>
+    <p class="note" id="cNote" style="margin:6px 2px 0"></p>
+  </div>
+  <p class="note">새 후보: TIDE의 나스닥 칸을 ALPHA로 바꾼 판 70% + ALPHA 15% + 빗각 15%. 과거 시세 시험(2018.06~)에선 연 42% · 최대 낙폭 −17% · 샤프 1.8이었고, 지금 조합은 연 38% · −16% · 1.9였어요. 몇 달 기록을 보고 바꿀지 정해요.</p>
+</section>
+
+<section class="sec" aria-label="실매매 기록">
+  <div class="sec-h"><h2 class="h2">실매매 기록</h2><div class="chips" role="group" aria-label="전략 필터" id="filters"></div></div>
+  <ol class="feed" id="feed"></ol>
+</section>
+
+<p class="foot">실계좌를 연결하기 전이라 지금 보이는 성과는 모의·백테스트 값이에요. 투자 권유가 아니에요. 원금 손실이 날 수 있고, 개별 투자 상담은 하지 않아요.</p>
+</main>
+
+<script>
+(function () {
+  var NAME = { tide: "TIDE", five: "퇴근 후 5분", bitgak: "빗각" };
+  var $ = function (id) { return document.getElementById(id); };
+  var LIVE = null, filter = "all";
+  var W = ["일", "월", "화", "수", "목", "금", "토"], d = new Date();
+  $("day").textContent = (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + W[d.getDay()] + "요일";
+
+  // 주문표는 close_date 다음 미국 거래일 종가용. 그 장이 끝났으면 true (1224) — 뉴욕 시각으로 비교, 휴장·단축 거래일 반영
+  function orderExpired(cd) {
+    var OFF = ["2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"], HALF = ["2026-12-24", "2027-11-26"];
+    var x = new Date(cd + "T12:00:00Z"), iso;
+    do { x.setUTCDate(x.getUTCDate() + 1); iso = x.toISOString().slice(0, 10); } while (x.getUTCDay() % 6 === 0 || OFF.indexOf(iso) >= 0);
+    var p = {}; new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date()).forEach(function (q) { p[q.type] = q.value; });
+    return p.year + "-" + p.month + "-" + p.day + " " + p.hour + ":" + p.minute >= iso + (HALF.indexOf(iso) >= 0 ? " 13:00" : " 16:00");
+  }
+  function feed() {
+    var keys = [["all", "전체"], ["tide", "TIDE"], ["five", "5분"], ["bitgak", "빗각"]];
+    $("filters").innerHTML = keys.map(function (k) { return '<button type="button" class="chip" data-k="' + k[0] + '" aria-pressed="' + (k[0] === filter) + '">' + k[1] + "</button>"; }).join("");
+    $("filters").querySelectorAll("button").forEach(function (b) { b.onclick = function () { filter = b.getAttribute("data-k"); feed(); }; });
+    var list = ((LIVE && LIVE.trades) || []).filter(function (t) { return filter === "all" || t.strategy === filter; });
+    if (!list.length) {
+      $("filters").hidden = !(LIVE && LIVE.trades && LIVE.trades.length);
+      $("feed").innerHTML = '<li class="empty" style="display:block">실계좌가 연결되면 체결된 주문이 여기에 한 줄씩 쌓여요. 퇴근 후 5분은 바로, TIDE와 빗각은 정리하고 2주 뒤에 올라와요.</li>';
+      return;
+    }
+    $("filters").hidden = false;
+    $("feed").innerHTML = list.slice(0, 50).map(function (t) {
+      var sell = /sell|청산|매도/i.test(t.side || ""), tm = String(t.time || "");
+      if (tm.length === 7) tm = Number(tm.slice(5, 7)) + "월"; else tm = tm.slice(5).replace("-", ".");
+      var pnl = t.pnl === null || t.pnl === undefined ? "" : MD.pct(t.pnl);
+      return '<li><span class="t">' + MD.esc(tm) + '</span><span class="side' + (sell ? " sell" : "") + '">' + (sell ? "청산" : "매수") + '</span><span class="sym">' + MD.esc(t.symbol) + '</span><span class="note">' + MD.esc(NAME[t.strategy] || t.strategy) + '</span><span class="pnl' + (t.pnl < 0 ? " red" : t.pnl > 0 ? " blue" : "") + '">' + pnl + "</span></li>";
+    }).join("");
+  }
+
+  function live() {
+    var st = (LIVE && LIVE.strategies) || {};
+    [["five", "fFoot", "", "미국 레버리지 ETF"], ["bitgak", "bFoot", "", "OKX 선물"]].forEach(function (x) {
+      var s = st[x[0]];
+      if (s && s.ret !== undefined && s.ret !== null) $(x[1]).innerHTML = "실계좌 " + MD.pct(s.ret) + (s.start ? " · " + MD.esc(s.start) + "부터" : "");
+    });
+    var t = LIVE && LIVE.total;
+    if (t) $("total").innerHTML = "실계좌 합계 <b>" + MD.pct(t.ret) + "</b> · 이번 달 <b>" + MD.pct(t.month) + "</b> · 최대 낙폭 <b>" + MD.pct(t.mdd) + "</b>" + (LIVE.updated ? " · " + MD.esc(LIVE.updated) + " 기준" : "");
+  }
+
+  function cchart(A, B) {
+    var s = $("svgC"), Wd = s.clientWidth, H = s.clientHeight, pl = 40, pr = 12, pt = 12, pb = 24;
+    if (!Wd || A.length < 2) { s.innerHTML = ""; return; }
+    var all = A.concat(B).map(function (p) { return p[1]; }), lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+    if (hi - lo < 0.5) { hi += 0.5; lo -= 0.5; }
+    var n = A.length;
+    function x(i) { return pl + i * (Wd - pl - pr) / (n - 1); }
+    function y(v) { return pt + (hi - v) / (hi - lo) * (H - pt - pb); }
+    var g = [lo, (lo + hi) / 2, hi].map(function (t) { return '<line class="g" x1="' + pl + '" x2="' + (Wd - pr) + '" y1="' + y(t) + '" y2="' + y(t) + '"/><text class="ax" x="' + (pl - 6) + '" y="' + (y(t) + 4) + '" text-anchor="end">' + Math.round(t * 10) / 10 + "</text>"; }).join("");
+    g += [0, n - 1].map(function (i) { return '<text class="ax" x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="' + (i ? "end" : "start") + '">' + MD.md(A[i][0]) + "</text>"; }).join("");
+    g += '<polyline class="l2" points="' + B.map(function (p, i) { return x(i) + "," + y(p[1]); }).join(" ") + '"/>';
+    g += '<polyline class="ln" points="' + A.map(function (p, i) { return x(i) + "," + y(p[1]); }).join(" ") + '"/>';
+    s.innerHTML = g;
+  }
+  function combo(c) {
+    if (!c || !c.now || !c.new || (c.new.curve || []).length < 2) return;
+    $("cmpSec").hidden = false;
+    $("cNewN").textContent = "새 후보 · " + c.new.name; $("cNowN").textContent = "지금 · " + c.now.name;
+    var A = c.new.curve, B = c.now.curve, a = A[A.length - 1][1], b = B[B.length - 1][1];
+    $("cNote").textContent = MD.md(c.start) + " = 100 · " + MD.md(c.asof) + " 기준 새 후보 " + a.toFixed(1) + " · 지금 " + b.toFixed(1) + " (차이 " + (a - b >= 0 ? "+" : "") + (a - b).toFixed(1) + ") · 주 1회 점";
+    function draw() { cchart(A, B); }
+    draw(); window.addEventListener("resize", draw);
+  }
+
+  MD.json("five/orders.json").then(function (o) {
+    var n = 0; (o.items || []).forEach(function (t) { n += (t.orders || []).length; });
+    if (orderExpired(o.close_date)) { $("fState").textContent = "갱신 전"; $("fFoot").textContent = "새 주문표는 낮에"; return; }
+    $("fState").textContent = n + "건"; $("fFoot").textContent = "오늘 밤 주문 · " + MD.md(o.close_date) + " 종가";
+  }).catch(function () {});
+  MD.json("bitgak/public.json").then(function (b) {
+    var r = b.recent || {}; if (r.ret === undefined) return;
+    $("bState").textContent = MD.pct(r.ret); $("bFoot").textContent = "모의 누적 · 25.06부터";
+  }).catch(function () {});
+
+  feed();
+  MD.json("data/live/summary.json").then(function (x) { LIVE = x; live(); feed(); }).catch(function () {});
+  MD.json("tide/public.json").then(function (x) {
+    var Wk = x.weeks || [], last = Wk[Wk.length - 1] || { value: 100 }, r = last.value - 100;
+    $("tRet").textContent = MD.pct(r);
+    $("tSince").textContent = "모의 누적 · " + MD.md(x.start) + "부터";
+    combo(x.combo_live);
+    var G = x.accum;
+    if (G) { $("cState").textContent = "원금 " + Math.round(G.principal * 10) / 10 + "%"; $("cFoot").textContent = (G.pit ? "모으는 때" : "쉬는 때") + " · 한도 " + G.cap + "% · " + MD.md(G.d); }
+    var A = x.alpha;
+    if (A) {
+      $("aState").textContent = A.in_pos ? "TQQQ " + Math.round(A.w) + "%" : "현금";
+      $("aFoot").textContent = A.next ? "다음 시가 " + (A.next === "buy" ? "매수" : "매도") + " 예정" : A.in_pos ? "보유 중 · " + MD.md(A.d) : "신호 기다리는 중 · " + MD.md(A.d);
+    }
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>

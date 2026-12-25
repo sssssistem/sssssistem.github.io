@@ -1,0 +1,151 @@
+{
+ "made": "2026-12-25 16:40 KST",
+ "close_date": "2026-12-24",
+ "model_krw": 40000000,
+ "model_usd": 28479.21,
+ "fee_pct": 0.25,
+ "items": [
+  {
+   "ticker": "QLD",
+   "shares": 4,
+   "avg": 77.81,
+   "value": 7046.54,
+   "cash": 6735.3,
+   "hold_pct": 4.4,
+   "orders": [
+    {
+     "side": "buy",
+     "kind": "LOC",
+     "qty": 4,
+     "price": 78.27,
+     "cond": "이하"
+    },
+    {
+     "side": "sell",
+     "kind": "LOC",
+     "qty": 4,
+     "price": 79.37,
+     "cond": "이상"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "ticker": "USD",
+   "shares": 68,
+   "avg": 45.24,
+   "value": 6854.17,
+   "cash": 3826.81,
+   "hold_pct": 44.2,
+   "orders": [
+    {
+     "side": "buy",
+     "kind": "LOC",
+     "qty": 11,
+     "price": 44.73,
+     "cond": "이하"
+    },
+    {
+     "side": "sell",
+     "kind": "LOC",
+     "qty": 34,
+     "price": 44.74,
+     "cond": "이상"
+    },
+    {
+     "side": "sell",
+     "kind": "LOC",
+     "qty": 11,
+     "price": 45.64,
+     "cond": "이상"
+    },
+    {
+     "side": "sell",
+     "kind": "LOC",
+     "qty": 9,
+     "price": 46.82,
+     "cond": "이상"
+    },
+    {
+     "side": "sell",
+     "kind": "LOC",
+     "qty": 14,
+     "price": 46.93,
+     "cond": "이상"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "ticker": "TECL",
+   "shares": 0,
+   "avg": 0.0,
+   "value": 7296.8,
+   "cash": 7296.8,
+   "hold_pct": 0.0,
+   "orders": [
+    {
+     "side": "buy",
+     "kind": "LOC",
+     "qty": 4,
+     "price": 99.48,
+     "cond": "이하"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "ticker": "SOXL",
+   "shares": 23,
+   "avg": 42.03,
+   "value": 7281.7,
+   "cash": 6389.99,
+   "hold_pct": 12.2,
+   "orders": [
+    {
+     "side": "buy",
+     "kind": "LOC",
+     "qty": 6,
+     "price": 38.95,
+     "cond": "이하"
+    },
+    {
+     "side": "buy",
+     "kind": "LOC",
+     "qty": 6,
+     "price": 40.24,
+     "cond": "이하"
+    },
+    {
+     "side": "buy",
+     "kind": "LOC",
+     "qty": 5,
+     "price": 41.09,
+     "cond": "이하"
+    },
+    {
+     "side": "sell",
+     "kind": "LOC",
+     "qty": 12,
+     "price": 41.1,
+     "cond": "이상"
+    },
+    {
+     "side": "sell",
+     "kind": "LOC",
+     "qty": 4,
+     "price": 44.46,
+     "cond": "이상"
+    },
+    {
+     "side": "sell",
+     "kind": "LOC",
+     "qty": 7,
+     "price": 45.5,
+     "cond": "이상"
+    }
+   ],
+   "note": ""
+  }
+ ]
+}
