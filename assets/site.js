@@ -46,7 +46,8 @@
     try { mine = mine || !!localStorage.getItem("vault_pass"); } catch (e) {}
     function link(group, mobile) {
       var target = group[1][0][0];
-      if (group === menus[3]) {
+      if (group === menus[3] && active === group) target = PAGE;
+      else if (group === menus[3]) {
         try {
           var last = localStorage.getItem("lastStrategy");
           if (group[1].some(t => t[0] === last)) target = last;
