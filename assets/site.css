@@ -414,3 +414,91 @@ body .wrap .neg,.news .chip.dn{color:var(--fall)}
   .hn .b{gap:5px}
   body .hn .in{padding-inline:12px;gap:4px}
 }
+
+/* 투자전략실과 공통으로 쓰는 색과 내비게이션 */
+:root{--b-five:#815bc9;--b-bit:#e29732}
+:root[data-theme=light]{--ink:#162942;--bg:#f6f8fb;--muted:#546379;--line:#dfe5ee;--sunk:#eaf0f6}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--ink:#162942;--bg:#f6f8fb;--muted:#546379;--line:#dfe5ee;--sunk:#eaf0f6}}
+body .hn .b:before{border-radius:0;background:linear-gradient(115deg,#375782,#128474);clip-path:polygon(0 68%,26% 52%,26% 100%,36% 100%,36% 46%,62% 30%,62% 100%,72% 100%,72% 23%,100% 5%,100% 100%,0 100%)}
+body main.page[data-view]{gap:18px!important}
+body main.page[data-view]>.hero2,body main.page[data-view]>.hero{padding-bottom:0}
+.strategy-choice,.fin-row,.orders-link,.tools-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.strategy-choice{padding:8px 14px;border:1px solid var(--line);border-left:5px solid var(--strategy);border-radius:16px;background:var(--panel);font-size:14px;color:var(--muted)}
+.strategy-choice select{color:var(--ink);background:var(--panel);font:inherit;font-size:17px;font-weight:700;min-height:44px;border:0;max-width:100%;padding:0 8px;cursor:pointer}
+main.page .finance-panel{--tone:var(--strategy,#107364);background:linear-gradient(125deg,#11253d,color-mix(in srgb,var(--tone) 67%,#0c2134));border-radius:22px;padding:clamp(17px,4vw,28px);color:white;font-size:15px;box-shadow:0 8px 24px #0c294113;min-width:0}
+.finance-panel strong{display:block;font-size:clamp(32px,8vw,48px);letter-spacing:-.04em;line-height:1.4;color:white}
+.finance-panel small{font-size:12px;color:#edf6ff}
+.finance-panel .trend{display:block;width:100%;max-height:185px;color:#8ff1cd;margin:8px auto}
+[data-view=alpha] .finance-panel .trend{color:#98ecff}
+[data-view=bitgak] .finance-panel .trend{color:#ffcb78}
+.ranges{display:flex;background:#06142a42;border-radius:12px;padding:4px;margin-top:15px}
+.ranges button{color:white;border:0;background:none;font-size:14px;min-width:0;flex:1;border-radius:9px;min-height:40px;padding:0;cursor:pointer}
+.ranges button[aria-pressed=true]{color:#10233f;background:#fff;font-weight:750}
+.ranges button:disabled{color:#ffffff7a;cursor:default}
+.orders-link,.tools-nav a,.today .fin-row a{color:var(--ink);text-decoration:none}
+.orders-link,.tools-nav a{border-radius:15px;padding:15px;background:var(--panel);border:1px solid var(--line);font-size:15px}
+.orders-link{background:color-mix(in srgb,#9069f0 13%,var(--panel));border-color:#977bd844}
+.orders-link span:before{content:'☾';display:inline-block;margin-right:10px;border-radius:9px;color:white;background:#7853bb;font-size:18px;padding:1px 7px}
+.tools-nav a{flex:1;font-weight:650;text-align:center}
+.today .fin-row b{font-size:28px}
+.today .fin-row a{font-size:14px}
+main.page[data-view=overview] .today h1{font-size:15px;color:var(--muted);letter-spacing:0}
+main.page[data-view=overview] .today p{font-size:13px}
+main.page[data-view=overview] .wbar{height:12px;margin:0}
+main.page[data-view=overview] .board{display:flex;flex-direction:column;gap:0;background:var(--panel);border-radius:18px;border:1px solid var(--line);overflow:hidden}
+main.page[data-view=overview] .board .tl{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;display:grid;min-height:0;padding:15px;grid-template-columns:auto 1fr auto;align-items:center;gap:3px 10px;box-shadow:none}
+main.page[data-view=overview] .tl .nm{grid-column:1;display:flex;gap:8px;font-size:15px}
+main.page[data-view=overview] .tl .v{grid-column:3;grid-row:1;font-size:17px;margin:0}
+main.page[data-view=overview] .tl .k{grid-column:1/-1;font-size:13px}
+.tl .trend{grid-column:2;grid-row:1;width:100%;max-width:90px;height:30px;color:var(--b-tide);justify-self:center}
+.tl .nm:before{content:'';width:9px;height:9px;border-radius:3px;background:var(--b-tide)}
+.tl.five .nm:before{background:var(--b-five)}.tl.bit .nm:before{background:var(--b-bit)}.tl.alp .nm:before{background:#527cc6}.tl.acc .nm:before{background:#c1a751}
+.signal-trend{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+.signal-trend small{color:var(--muted);font-size:12px}
+.signal-trend svg{height:48px;width:100%;color:var(--accent)}
+.signal-track{position:relative;margin:14px 5px;height:7px;background:linear-gradient(to right,#df6157 80%,#efb537 80% 90%,#19a67b 90%);border-radius:8px}
+.signal-track i{position:absolute;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;border:3px solid var(--panel);background:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+[data-view=app] .operator{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:18px}
+[data-view=app] .operator summary{font-weight:700;cursor:pointer}
+@media(max-width:420px){body main.page[data-view=overview] .board .tl{padding:14px 10px;gap:5px}main.page[data-view=overview] .tl .nm{font-size:14px;gap:5px}main.page[data-view=overview] .tl .v{font-size:15px}.orders-link{font-size:14px;padding:12px}.ranges button{font-size:13px}}
+body .wrap .search input#q{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:16px;font-size:16px;width:100%;box-sizing:border-box}
+body .wrap #detail .gauge{border-radius:16px;background:var(--sunk);padding:14px}
+body .wrap #detail .scorebox .bar{background:linear-gradient(90deg,#db5850 80%,#efb537 80% 90%,#169e77 90%)}
+body .wrap #rank .minibar i{background:var(--accent)}
+body main.page[data-view=market] #indexes .ix .signal-trend{margin-bottom:6px}
+body main.page[data-view=overview] .tl .v[data-sign=up]{color:var(--rise)}
+body main.page[data-view=overview] .tl .v[data-sign=down]{color:var(--fall)}
+.finance-panel button:focus-visible{outline-color:white}
+
+/* 각 전략의 담당자와 성과 카드가 같은 팔레트를 사용한다. */
+[data-view=tide]{--strategy:#0c887d;--desk-base:#092d42;--desk-end:#095d59;--desk-line:#80f5da}
+[data-view=five]{--strategy:#8053cf;--desk-base:#291d52;--desk-end:#5a359e;--desk-line:#dfcaff}
+[data-view=bitgak]{--strategy:#e6782a;--desk-base:#3c2126;--desk-end:#934116;--desk-line:#ffd39c}
+[data-view=alpha]{--strategy:#3e73ce;--desk-base:#102445;--desk-end:#224c94;--desk-line:#a7dfff}
+[data-view=accum]{--strategy:#c4941a;--desk-base:#3c321d;--desk-end:#76550f;--desk-line:#ffdf81}
+main.page:has(.strategy-choice) .hero2 .say{
+ width:100%;max-width:none;isolation:isolate;position:relative;overflow:hidden;box-sizing:border-box;
+ background:radial-gradient(circle at 12% 50%,color-mix(in srgb,var(--strategy) 22%,transparent),transparent 145px),
+ linear-gradient(115deg,color-mix(in srgb,var(--strategy) 12%,var(--panel)),var(--panel));
+ padding:15px 18px 15px 12px;gap:16px;border:1px solid color-mix(in srgb,var(--strategy) 25%,var(--panel));border-radius:21px
+}
+main.page .strategy-choice ~ .hero2 .say img{
+ width:clamp(78px,23vw,116px);height:auto;aspect-ratio:1;object-fit:contain;
+ filter:drop-shadow(0 6px 5px color-mix(in srgb,var(--strategy) 22%,transparent))
+}
+main.page .strategy-choice ~ .hero2 .say b{font-size:17px;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+main.page .strategy-choice ~ .hero2 .say small:empty{display:none}
+main.page .desk-owner,main.page .desk-link{font-size:13px;font-weight:700;color:color-mix(in srgb,var(--strategy) 40%,var(--ink))}
+main.page .desk-owner{margin-bottom:3px}
+main.page .desk-link{align-self:flex-start;display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:16px;margin-top:6px;background:var(--panel);border:1px solid color-mix(in srgb,var(--strategy) 36%,var(--panel));text-decoration:none}
+main.page .strategy-choice ~ .finance-panel{background:linear-gradient(118deg,var(--desk-base),var(--desk-end))}
+main.page .strategy-choice ~ .finance-panel .trend{color:var(--desk-line)}
+main.page .strategy-choice ~ .finance-panel .ranges button[aria-pressed=true]{color:var(--desk-base);background:var(--desk-line)}
+main.page .strategy-choice ~ .finance-panel strong{color:var(--desk-line)}
+main.page .strategy-choice ~ .finance-panel small{color:white}
+main.page .strategy-choice ~ .sec .h2:before{content:'';display:inline-block;width:5px;height:.85em;margin-right:8px;background:var(--strategy);border-radius:3px}
+@media(max-width:375px){
+ main.page:has(.strategy-choice) .hero2 .say{padding:12px 10px;gap:10px}
+ main.page .strategy-choice ~ .hero2 .say b{font-size:15px}
+ main.page .strategy-choice ~ .hero2 .say img{width:68px}
+}
