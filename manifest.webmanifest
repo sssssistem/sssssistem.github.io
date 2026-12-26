@@ -6,22 +6,22 @@
   "start_url": "./home.html?app=1",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f5f7",
-  "theme_color": "#f5f5f7",
+  "background_color": "#0b203e",
+  "theme_color": "#0b203e",
   "lang": "ko",
   "icons": [
     {
-      "src": "assets/icons/icon-192.png",
+      "src": "assets/icons/icon-192.png?v=gold2",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "assets/icons/icon-512.png",
+      "src": "assets/icons/icon-512.png?v=gold2",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "assets/icons/maskable-512.png",
+      "src": "assets/icons/maskable-512.png?v=gold2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

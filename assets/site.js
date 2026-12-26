@@ -32,7 +32,7 @@
   // 첫 항목은 각 메뉴의 기본 진입점입니다.
   var menus = [
     ["홈", [["home.html","홈"]], "M3 10 12 3l9 7v11h-6v-7H9v7H3Z"],
-    ["시장", [["market.html","시장 요약"],["score.html","신호등"],["stocks.html","개별주"]], "M3 4v16h18M6 14l5-5 4 3 6-7"],
+    ["시장", [["market.html","시장 요약"],["score.html","시장 신호등"],["stocks.html","종목 신호등"]], "M3 4v16h18M6 14l5-5 4 3 6-7"],
     ["운용", [["overview.html","운용"]], "M10 3a9 9 0 1 0 11 11H10ZM14 2v8h8a9 9 0 0 0-8-8Z"],
     ["전략", [["tide.html","TIDE"],["five.html","퇴근 후 5분"],["bitgak.html","빗각 파이널"],["alpha.html","ALPHA"],["accum.html","적립식"]], "M3 7l9-4 9 4-9 4ZM3 12l9 4 9-4M3 17l9 4 9-4"],
     ["더보기", [["app.html","앱·알림"]], "M4 12h1m6 0h1m6 0h1"]
@@ -143,7 +143,7 @@
     label.setAttribute('aria-controls',sheet.id);
     const people=['강물결 실장','오분만 사원','강빗각 과장','알파 수석연구원','차곡곡 주임'];
     sheet.innerHTML='<div class="grip"></div><header><h2 id="switch-title">전략 선택</h2><button type="button" aria-label="닫기">×</button></header>'+
-      group.map(([url,name],k)=>'<a href="'+url+'" data-view="'+url.split('.')[0]+'" '+(k===i?'aria-current="page"':'')+'><img alt="" width="46" height="46" src="assets/c_'+url.split('.')[0]+'.webp"><span><b>'+name+'</b><small>'+people[k]+'</small></span><em>'+(k===i?'✓':'›')+'</em></a>').join('');
+      group.map(([url,name],k)=>'<a href="'+url+'" data-view="'+url.split('.')[0]+'" '+(k===i?'aria-current="page"':'')+'><img alt="" width="46" height="46" src="assets/c_'+url.split('.')[0]+'.webp"><span><b>'+name+'</b><small>'+people[k]+' · '+['70%','15%','15%','기록 중','기록 중'][k]+'</small></span><em>'+(k===i?'✓':'›')+'</em></a>').join('');
     const close=()=>sheet.close();
     sheet.querySelector('button').onclick=close;
     sheet.querySelector('[aria-current]').onclick=e=>{e.preventDefault();close()};
@@ -318,7 +318,7 @@
       on('bitgak/public.json',d=>{
         const m=(d.months||[]).filter(x=>Number.isFinite(x.ret)).slice(-12);
         hero.innerHTML='모의 누적 수익률<strong>'+MD.pct(d.recent?.ret,2)+'</strong><small>최대 낙폭 '+MD.pct(d.recent?.mdd,2)+'</small>'+
-          (m.length>1?plot(m.map(x=>x.ret),null,'월별 가격 변화 합')+'<small>월별 가격 변화 합 · '+MD.esc(m[0].month)+' ~ '+MD.esc(m.at(-1).month)+'</small>':'');
+          '<div class="trade-stats"><span>거래 횟수 <b>'+MD.esc(d.recent?.n)+'회</b></span><span>승률 <b>'+MD.esc(d.recent?.win)+'%</b></span></div>'+(m.length>1?'<h3>월별 가격 변화 합 (%)</h3>'+plot(m.map(x=>x.ret),null,'월별 가격 변화 합')+'<small>'+MD.esc(m[0].month)+' ~ '+MD.esc(m.at(-1).month)+'</small>':'');
       },unavailable)
     }else on('tide/public.json',d=>{
       if(page==='tide'){
@@ -337,6 +337,112 @@
         hero.innerHTML='모은 돈 대비 수익률<strong>'+MD.pct(a.ret,2)+'</strong><small>모의 기록 · '+MD.esc(a.d)+' 기준</small>';
       }
     },unavailable)
+  }
+
+  function refreshPages(){
+    const main=document.querySelector('main.page')
+    const q=s=>document.querySelector(s),el=(tag,cls,html)=>{
+      const x=document.createElement(tag);x.className=cls;x.innerHTML=html;return x
+    }
+    const donut=(center,css,html)=>'<div class="allocation"><div class="disc" style="background:conic-gradient('+css+')"><b>'+center+'</b></div><div>'+html+'</div></div>'
+    const item=(tag,name,value,color)=>'<'+tag+' class="alloc-row"><span><i style="background:'+color+'"></i>'+name+'</span><b>'+value+'</b></'+tag+'>'
+    if(PAGE==='market.html'&&main){
+      const title=q('main .h1')
+      const strip=el('section','quick-quotes','')
+      title.after(strip)
+      MD.json('office/close.json').then(d=>{
+        const a=d.us, keys=['GSPC','IXIC','DJI']
+        const html=keys.map((k,i)=>{
+          const v=a.series[k].slice(-30)
+          if(v.length<2||!v.every(Number.isFinite)||v.at(-2)<=0)throw Error()
+          const change=(v.at(-1)/v.at(-2)-1)*100
+          return '<div><b>'+['S&amp;P 500','나스닥','다우'][i]+'</b><div class="'+(change>=0?'up':'dn')+'"><strong>'+MD.pct(change,2)+'</strong>'+plot(v,null,'종가 추이',true)+'</div></div>'
+        }).join('')
+        title.textContent='미국장 마감'
+        title.append(el('small','stamp',MD.esc(a.date)+' 종가'))
+        strip.innerHTML=html
+      }).catch(()=>strip.remove())
+      const summary=q('.stock-summary>div')
+      responses.get('data/attract/index.json')?.then(a=>{
+        const list=a.stocks.filter(r=>Number.isFinite(r.score))
+        const g=list.filter(x=>x.score>=(a.entry||90)).length
+        const y=list.filter(x=>x.score>=(a.watch||80)&&x.score<(a.entry||90)).length,n=list.length
+        if(!n)return
+        const chart=el('div','stock-counts',donut(n,'#15987f 0 '+100*g/n+'%,#eeb440 0 '+100*(g+y)/n+'%,#d6dee5 0',item('div','초록불',g,'#15987f')+item('div','노란불',y,'#eeb440')+item('div','80점 미만',n-g-y,'#c4ced9')))
+        const h=summary.querySelector('h2')
+        h.textContent='종목 신호등'
+        h.after(chart)
+        ;['nStrong','nWatch'].forEach(id=>byId(id).parentElement.style.display='none')
+        byId('ratio').style.display='none'
+        byId('universe').prepend(a.date+' · ')
+      }).catch(()=>{})
+    }
+    if(PAGE==='score.html'&&main){
+      const grid=q('[aria-label="현재 위치"]')
+      const dial=el('section','signalDial','')
+      const comp=el('section','comparison','')
+      grid.before(dial,comp)
+      const say=q('.hero .say')
+      dial.after(say)
+      function repaint(){
+        const v=parseFloat(byId('now').textContent)
+        if(Number.isFinite(v)){
+          const a=Math.PI*Math.min(100,Math.max(0,v))/100
+          dial.innerHTML='<svg viewBox="0 0 260 140" role="img" aria-label="'+v+'점"><path d="M15 130 A115 115 0 0 1 245 130" pathLength="100" stroke="#ed6968" stroke-width="12" fill="none"/><path d="M15 130 A115 115 0 0 1 245 130" pathLength="100" stroke="#f7bd43" stroke-dasharray="0 80 10 10" stroke-width="12" fill="none"/><path d="M15 130 A115 115 0 0 1 245 130" pathLength="100" stroke="#23b58b" stroke-dasharray="0 90 10 0" stroke-width="12" fill="none"/><circle cx="'+(130-115*Math.cos(a))+'" cy="'+(130-115*Math.sin(a))+'" r="9" fill="#12263c" stroke="white" stroke-width="3"/></svg><div><small>'+MD.esc(byId('nowLabel').textContent)+'</small><strong>'+v.toFixed(1)+'<small>점</small></strong>'+MD.lamp(v)+' '+MD.lampName(v)+'</div>'
+          grid.children[0].classList.add('compact-current')
+        }else dial.replaceChildren()
+        const vals=['base','top'].map(k=>byId(k).textContent)
+        const max=Math.max(...vals.map(x=>Math.abs(parseFloat(x))),1)
+        if(!Number.isFinite(max))return
+        comp.innerHTML='<h2>매수 후 12개월 성과</h2><div><span>매수 기준</span><span>평균 수익률</span><span>승률</span></div>'+vals.map((v,i)=>'<div><b>'+['아무 날','90점 이상'][i]+'</b><strong>'+MD.esc(v)+'<i style="width:'+100*Math.abs(parseFloat(v))/max+'%"></i></strong><b>'+MD.esc(byId(i?'topWin':'baseWin').textContent.split('승률 ').pop())+'</b></div>').join('')
+        grid.children[2].hidden=grid.children[3].hidden=true
+        grid.classList.add('paired')
+      }
+      const mo=new MutationObserver(repaint)
+      ;['now','base','top','topWin'].forEach(id=>mo.observe(byId(id),{childList:true,subtree:true}))
+      repaint()
+    }
+    if(PAGE==='stocks.html'){
+      const head=q('header.top h1')
+      if(head)head.textContent='종목 신호등'
+      document.title='종목 신호등 · 시스템 트레이딩'
+      const detail=byId('detail')
+      const spotlight=el('section','shortlist','')
+      detail.before(spotlight)
+      async function rank(){
+        if(typeof LIST==='undefined'||!LIST.length)return
+        const best=LIST.filter(s=>Number.isFinite(s.score)).sort((x,y)=>y.score-x.score).slice(0,3)
+        spotlight.innerHTML='<h2>점수 순위</h2>'
+        best.forEach((s,i)=>{
+          const row=el('button','', '<small>'+(i+1)+'</small><b>'+MD.esc(s.ticker)+'</b><span></span><strong>'+s.score.toFixed(1)+'</strong>')
+          row.type='button';row.style.setProperty('--lamp',s.score>=90?'#149777':s.score>=80?'#d69a22':'#d55858')
+          row.onclick=()=>{pick(s.ticker);detail.scrollIntoView({block:'start'})}
+          spotlight.appendChild(row)
+          MD.json('data/attract/stocks/'+encodeURIComponent(s.ticker)+'.json').then(d=>{
+            const points=(d.chart?.s||[]).slice(-30)
+            if(points.length>1)row.querySelector('span').innerHTML=plot(points,null,'최근 점수',true)
+          }).catch(()=>{})
+        })
+      }
+      function selected(){
+        const big=detail.querySelector('.gauge .big')
+        if(!big)return
+        const score=parseFloat(big.textContent)
+        if(Number.isFinite(score))big.style.setProperty('--part',Math.min(100,Math.max(0,score))+'%')
+        if(!spotlight.children.length)rank()
+      }
+      new MutationObserver(selected).observe(detail,{childList:true});selected()
+    }
+    if(PAGE==='overview.html'&&main){
+      const jump=q('.orders-link')
+      const allocation=el('section','alloc-panel','<h2>전략별 목표 배분</h2>'+donut('목표',' #0e9685 0 70%,#ecb64d 0 85%,#5c82ba 0',item('div','TIDE','70%','#0e9685')+item('div','퇴근 후 5분','15%','#ecb64d')+item('div','빗각 파이널','15%','#5c82ba')))
+      jump?.before(allocation)
+      const heading=q('.today .fin-row b')
+      if(heading)heading.textContent='모의투자 현황'
+      const total=byId('total')
+      if(total.textContent.includes('연결하면'))total.textContent='ALPHA와 적립식은 별도로 기록합니다.'
+      if(jump)jump.querySelector('span').innerHTML='<img src="assets/c_five.webp" width="36" height="36" alt=""> 모의 주문'
+    }
   }
 
   window.MD = {
@@ -377,5 +483,5 @@
     });
   }
 
-  document.addEventListener("DOMContentLoaded", function () { header(); links(); wireTheme(); enhance(document.querySelector("main.page")); });
+  document.addEventListener("DOMContentLoaded", function () { header(); links(); wireTheme(); enhance(document.querySelector("main.page")); refreshPages(); });
 })();

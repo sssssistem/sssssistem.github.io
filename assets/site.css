@@ -554,3 +554,70 @@ body .wrap #detail .head>.chips{grid-column:1/-1;gap:6px;margin:0}
 body .wrap #detail .head>.chips .chip{background:var(--sunk);color:var(--ink);border:none;border-radius:8px;padding:5px 8px;font-size:12px}
 body .wrap #detail .scorebox .bar{height:8px;border-radius:8px;background:linear-gradient(90deg,#e8a19c 80%,#ecc26d 80% 90%,#51ae96 90%)}
 @media(max-width:350px){body .wrap #detail .head{grid-template-columns:1fr}}
+
+/* Gold mobile workspace */
+body .hn .b:before{clip-path:none;background:transparent url(icons/icon-192.png?v=gold2) center/cover;border-radius:7px;width:27px;height:27px;flex-shrink:0}
+body nav.pagetabs{background:none;border-radius:0;border-bottom:1px solid var(--line);padding:0;gap:0}
+body nav.pagetabs a{border-radius:0;border-bottom:3px solid transparent;padding:6px 2px;font-size:clamp(12px,3.6vw,15px)}
+body nav.pagetabs a[aria-current]{box-shadow:none;border-bottom-color:#159882;background:none;color:var(--ink)}
+main.page:is([data-view=market],[data-view=score],[data-view=overview]){gap:18px!important}
+.quick-quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 -6px}
+.quick-quotes>div{padding:0 clamp(7px,2vw,20px);font-size:clamp(13px,3.5vw,17px)}
+.quick-quotes>div+div{border-left:1px solid var(--line)}
+.quick-quotes strong{font-size:clamp(19px,5.5vw,32px);display:block;letter-spacing:-.045em;margin:5px 0}
+.quick-quotes svg{display:block;width:100%;max-height:64px}
+.stamp{font:500 13px var(--sans);margin-left:10px;color:var(--muted);letter-spacing:0}
+body main.page #marketNews .say,body .wrap #stockSay,body main.page .strategy-choice ~ .hero2 .say,body main.page[data-view=score]>.say{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:12px 14px;border-radius:16px;box-shadow:none}
+body .wrap #stockSay :is(b,small),body main.page .strategy-choice ~ .hero2 .say :is(b,small,.desk-owner){color:var(--ink)}
+body .wrap #stockSay img,body main.page .say img{width:56px;height:56px;object-fit:contain}
+body main.page .stock-summary{gap:24px!important;padding:18px}
+.allocation{display:grid;grid-template-columns:clamp(88px,26vw,126px) 1fr;align-items:center;gap:clamp(14px,5vw,32px)}
+.disc{width:100%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%}
+.disc b{width:69%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--panel);font-size:19px}
+.alloc-row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 0;font-size:14px}
+.alloc-row+.alloc-row,.comparison>div+.comparison>div{border-top:1px solid var(--line)}
+.alloc-row i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.alloc-panel,.comparison,.shortlist{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;color:var(--ink)}
+:is(.alloc-panel,.comparison,.shortlist) h2{font:750 18px/1.4 var(--sans,sans-serif);margin:0 0 10px}
+.signalDial{position:relative;width:min(78%,300px);margin:0 auto;text-align:center}
+.signalDial svg{width:100%;display:block}
+.signalDial>div{position:absolute;inset:auto 0 0;font-size:14px}
+.signalDial small{font-size:12px;color:var(--muted)}
+.signalDial strong{display:block;font-size:clamp(32px,10vw,47px);line-height:1.2;letter-spacing:-.045em}
+.comparison>div{display:grid;grid-template-columns:1fr 1.25fr .55fr;gap:6px;align-items:center;font-size:14px;padding:12px 0}
+.comparison>div>:last-child{text-align:right}
+.comparison>div:first-of-type{font-size:13px;color:var(--muted)}
+.comparison strong{font-size:20px}
+.comparison strong i{display:block;height:5px;background:#159882;border-radius:6px;margin-top:5px}
+body main.page .paired .card[hidden],.compact-current>span,.compact-current .signal-track{display:none!important}
+body .page .paired{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}
+body .page .paired .card{padding:12px}
+.shortlist{margin:14px 0}
+.shortlist button{display:grid;grid-template-columns:20px 1fr 31% 50px;align-items:center;text-align:left;gap:6px;width:100%;min-height:44px;border:0;background:transparent;border-top:1px solid var(--line);font:inherit;color:inherit;cursor:pointer}
+.shortlist button:first-of-type{background:color-mix(in srgb,var(--lamp) 9%,transparent);border-left:3px solid var(--lamp)}
+.shortlist button strong{text-align:right}
+.shortlist svg{display:block;width:100%;height:33px;color:var(--lamp)}
+body .wrap #detail{scroll-margin-top:100px}
+body .wrap #detail .head .gauge{background:transparent;color:var(--ink);padding:0;min-width:90px}
+body .wrap #detail .gauge .big{display:grid;place-items:center;position:relative;isolation:isolate;margin:0 auto 7px;width:86px;height:86px;border-radius:50%;background:conic-gradient(var(--signal) var(--part,0%),var(--line) 0);font-size:26px;color:var(--ink)}
+body .wrap #detail .gauge .big::before{content:'';position:absolute;inset:6px;background:var(--panel);border-radius:50%;z-index:-1}
+body .wrap #detail .gauge .big small{display:none}
+body .wrap #detail .gauge :is(.delta,.delta span,.sig){color:var(--ink)}
+body main.page[data-view=overview] .today p,body main.page[data-view=overview] .wbar{display:none}
+body main.page[data-view=overview] .today .fin-row b{font-size:24px;letter-spacing:-.03em}
+body main.page .orders-link{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:12px}
+body main.page .orders-link span{display:flex;align-items:center;gap:6px}
+body main.page .orders-link b{color:var(--accent-ink)}
+body main.page .strategy-choice{border:1px solid var(--line);border-radius:13px}
+body main.page[data-view] .finance-panel{color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:18px;box-shadow:none}
+body main.page[data-view] .finance-panel strong{color:var(--ink)}
+body main.page[data-view] .finance-panel small{color:var(--muted)}
+body main.page[data-view] .finance-panel .trend{color:#169780}
+body main.page[data-view=bitgak] .finance-panel :is(.trend,strong){color:#3879dc}
+body .page .finance-panel .ranges{background:var(--sunk)}
+body .page .finance-panel .ranges button{color:var(--ink)}
+body .page .finance-panel .ranges button:disabled{opacity:.38}
+body main.page[data-view] .finance-panel .ranges button[aria-pressed=true]{background:#c9f3e6;color:#095c4d}
+.trade-stats{display:flex;justify-content:space-between;gap:8px;padding:14px 0;margin:12px 0;border-block:1px solid var(--line)}
+.trade-stats b{display:block;font-size:21px}
+.finance-panel h3{font-size:14px}

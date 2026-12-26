@@ -1,5 +1,5 @@
 /* 시스템 트레이딩 앱: 푸시 알림 받기 + 오프라인일 때 마지막으로 본 화면 보여주기 */
-var CACHE = "md-v2";
+var CACHE = "md-v3-gold";
 
 self.addEventListener("install", function () { self.skipWaiting(); });
 
@@ -32,8 +32,8 @@ self.addEventListener("push", function (e) {
   var title = d.title || "시스템 트레이딩";
   e.waitUntil(self.registration.showNotification(title, {
     body: d.body || "",
-    icon: "assets/icons/icon-192.png",
-    badge: "assets/icons/badge-96.png",
+    icon: "assets/icons/icon-192.png?v=gold2",
+    badge: "assets/icons/badge-96.png?v=gold2",
     tag: d.tag || undefined,
     data: { url: d.url || "index.html" }
   }));

@@ -16,15 +16,32 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1d222c" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
-<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png?v=gold2">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=gold2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="시스템 트레이딩">
 <!-- standalone office renderer; classic.html retains assets/site.js?v=1226panel -->
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101c2c;display:grid;place-items:center;min-height:100dvh;font:16px system-ui,sans-serif;color:#10233a}main{position:relative;width:min(100vw,480px,52dvh);background:white}canvas{display:block;width:100%}button{cursor:pointer;font:inherit;color:inherit;border:0;background:none}main button{position:absolute;touch-action:manipulation}button:focus-visible{outline:3px solid #10b596;border-radius:12px}dialog{color:inherit;border:0;border-radius:24px 24px 0 0;width:min(100%,480px);max-width:100vw;max-height:78dvh;margin:auto auto 0;padding:0 20px calc(24px + env(safe-area-inset-bottom));overscroll-behavior:contain}dialog::backdrop{background:#03122380}header,article,#list button{display:flex;align-items:center;justify-content:space-between;gap:8px}header{background:white;position:sticky;top:0;padding:12px 0;font-size:20px}header button{height:44px;width:44px;font-size:26px}article,#list button{border-bottom:1px solid #edf0f2;width:100%;padding:16px 2px;font-weight:650}#list button span{color:#146952}p{font-size:14px;color:#53647a;line-height:1.65;margin:0 0 12px;word-break:keep-all}summary{cursor:pointer}@media(prefers-reduced-motion:no-preference){dialog[open]{animation:slide .23s ease-out}@keyframes slide{from{transform:translateY(35%);opacity:.4}}}
-#loading{position:fixed;inset:0;background:#0b203e;color:white;text-align:center;padding-top:40dvh}#loading a{color:#ffda89}main{width:min(100vw,480px,52svh)}@media(orientation:landscape){main{width:min(100vw,440px)}}main button{padding:0}canvas{display:block;width:100%;height:auto}</style></head><body><div id="loading" style="z-index:5">시스템 트레이딩<br><a href="classic.html">기존 홈으로 이동</a></div>
+#loading{position:fixed;inset:0;background:#0b203e;color:white;text-align:center;padding-top:40dvh}#loading a{color:#ffda89}main{width:min(100vw,480px,52svh)}@media(orientation:landscape){main{width:min(100vw,440px)}}main button{padding:0}canvas{display:block;width:100%;height:auto}
+html,body{width:100%;height:100%;min-height:0;overflow:hidden;margin:0}
+body{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;height:100dvh}
+main{width:min(100%,49.26dvh);height:100%;flex:none;min-height:0;overflow:hidden}
+main canvas{width:100%;height:100%;display:block}
+@media (orientation:portrait) and (max-width:600px){main{width:100%}}
+dialog{overflow-y:auto;max-height:85dvh}
+#loading{padding:0;background:#0b203e}#loading a{position:absolute;bottom:12%;width:100%;left:0;animation:waitLink 2s step-end}
+@keyframes waitLink{from{opacity:0}to{opacity:1}}
+
+#brief-handle{top:66.6%;height:6.45%;left:0;width:45%;touch-action:none;z-index:2}
+#brief-handle:after{content:'';position:absolute;left:97%;width:28%;height:46%;top:0}
+dialog header{touch-action:none;padding-top:21px}
+dialog header:before{content:'';width:43px;height:5px;border-radius:8px;background:#bbc3cc;position:absolute;left:50%;top:8px;transform:translateX(-50%)}
+dialog.pulling[open]{animation:none}
+#list button>div{text-align:left;flex:1}#list small{display:block;line-height:1.5;font-size:13px;color:#526479;font-weight:400;margin-top:3px}
+#list img{width:42px;height:42px;object-fit:contain}
+</style></head><body><div id="loading" style="z-index:5"><a href="classic.html">기존 투자전략실 열기</a></div>
 <main><canvas width=800 height=1624 aria-label="시스템 트레이딩 투자전략실"></canvas></main>
 <dialog aria-labelledby=title><header><b id=title></b><button aria-label=닫기>×</button></header><p id=note></p><div id=list></div></dialog>
 <script>
@@ -72,43 +89,41 @@ const brief=[]
 const greetings=['좋은 아침이에요!','오후 브리핑 볼까요?','미국장 준비할까요?','오늘도 고생하셨어요!']
 
 const menu=['홈','시장','운용','전략','더보기']
-const route=[
-[2.64,[56,341,61],[139,341,54],[205,338,46],[205,375,46],[135,382,46],[133,405,48]],
-[.4,[135,341,64],[205,338,46],[205,375,46],[62,385,46],[62,396,49]],
-[1.85,[282,341,65],[205,338,46],[205,375,46],[355,388,46],[355,396,49]],
-[3.88,[358,341,68],[205,338,46],[205,375,46],[284,382,46],[284,405,48]],
-[0,[209,460,80]],
-[1.65,[355,436,57],[282,433,49],[286,469,50],[295,517,53]],
-[.1,[91,510,66],[128,510,57]],
-[0,[336,510,65],[211,520,57]]
-]
-const clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>clamp(v)**2*(3-2*clamp(v))
+
+const smooth=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)}
+// Same normalized clock on the way out and back. Separate lanes leave faces clear.
+const lanes=[
+[[56,341,61],[91,340,50],[116,364,44],[91,390,45],[60,398,48]],
+[[135,341,64],[178,339,48],[180,368,44],[158,383,46],[131,405,48]],
+[[282,341,65],[231,339,49],[233,368,44],[253,383,46],[283,405,48]],
+[[358,341,68],[315,340,52],[296,364,45],[321,390,46],[355,398,48]],
+[[209,460,80]],
+[[355,436,57],[336,431,51],[308,442,47],[301,480,51],[295,515,53]],
+[[91,510,66],[128,510,57]],
+[[336,510,65],[211,520,57]]]
 function position(i,time){
-const [start,...pts]=route[i],n=[0,1,3,4,5,6,7,2][i],desk=i<4
-const ds=pts.map(([x,y],k)=>k?Math.hypot(x-pts[k-1][0],y-pts[k-1][1]):0)
-const len=ds.reduce((a,b)=>a+b),speed=desk?115:i===5?88:82,dur=len/speed
-let u=clamp((Math.min(time,17-time)-start)/(dur||1)),distance=len*u
-let k=1,rem=distance;while(k<ds.length-1&&rem>ds[k])rem-=ds[k++]
-let [x,y,w]=pts.length===1?pts[0]:pts[k-1].map((v,j)=>v+(pts[k][j]-v)*rem/ds[k])
-let leg=desk?smooth((y-338)/12)*smooth((distance-12)/18):i===5?smooth((334-x)/30):i===4?0:1
-let move=len?smooth(distance/12)*smooth((len-distance)/12):0
-let step=Math.sin(distance*Math.PI/18)*move,cut=[3,4,0,0,4,10,0,0][i]*(1-leg)
-return {x,y,w,step,cut,leg,i,n,desk,move}
+ const pts=lanes[i],n=[0,1,3,4,5,6,7,2][i],desk=i<4
+ const u=smooth(Math.min(time,6.4-time)/1.55)
+ const v=u*(pts.length-1),a=Math.floor(v),b=Math.min(a+1,pts.length-1)
+ const [x,y,w]=pts[a].map((z,k)=>z+(pts[b][k]-z)*(v-a))
+ const leg=desk?smooth((y-341)/18):i===5?smooth((340-x)/31):i===4?0:1
+ const step=i===4?0:Math.sin(u*Math.PI*(i===6?4:8))*Math.sin(Math.PI*u)
+ return {x,y,w,step,cut:[3,4,0,0,4,10,0,0][i]*(1-leg),leg,i,n,desk}
 }
 function lineAt(s,slot){
 if(!s)return [4,greetings[slot]]
-if(s<1.1)return [4,'회의 시작할게요!']
-if(s<6.5)return null
-if(s<7.6)return [1,stockDate?(green?'초록불 '+green+'개예요.':'90점 이상은 없어요.'):'종목 확인 중이에요.']
-if(s<9.2)return [7,orderDate?'모의 주문 '+values[2]+'이에요.':'주문 확인 중이에요.']
-if(s<10.5)return [4,'수고하셨습니다!']
-if(s>16.7)return [4,'다시 업무 시작!']
+if(s<.5)return [4,'회의 시작할게요!']
+if(s<1.55)return null
+if(s<2.65)return [1,stockDate?(green?'초록불 '+green+'개예요.':'90점 이상은 없어요.'):'종목 확인 중이에요.']
+if(s<3.85)return [7,orderDate?'모의 주문 '+values[2]+'이에요.':'주문 확인 중이에요.']
+if(s<4.85)return [4,'수고하셨습니다!']
+if(s>6.25)return [4,'다시 업무 시작!']
 return null
 }
 
 function paint(c,img,t,slot,faces,clock=0){
 const ease=(a,b)=>{let u=Math.min(1,Math.max(0,(t-a)/(b-a)));return u*u*(3-2*u)}
-let p=ease(.65,2.02),q=ease(1.76,2.59),navy='#0b203e',gold='#ffdb88'
+let p=ease(.055,.79),q=ease(.52,.96),navy='#0b203e',gold='#ffdb88'
 const box=(x,y,w,h,f,r=0)=>{c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
 const label=(s,x,y,n,f=navy,a='left',b=700)=>{c.fillStyle=f;c.font=b+' '+n+'px "Noto Sans CJK JP","Noto Sans KR",sans-serif';c.textAlign=a;c.fillText(s,x,y)}
 function logo(x,y,w,col){c.save();c.translate(x-w/2,y-w*.595);c.scale(w/100,w/100);c.fillStyle=col;c.fill(mark);c.restore()}
@@ -116,7 +131,7 @@ function grad(x,y,X,Y,...cs){let g=c.createLinearGradient(x,y,X,Y);cs.forEach((v
 box(0,0,400,840,'white');c.save()
 let z=1+1.39*(1-q);c.translate(200,420-142*q);c.scale(z,z);c.translate(-200,-278)
 c.drawImage(img,slot>=2?753:0,0,752,1045,0,0,400,556)
-const positions=route.map((_,i)=>position(i,clock))
+const positions=lanes.map((_,i)=>position(i,clock))
 function actor({x,y,w,step,leg,cut,n,i,desk}){
  const a=faces[n],h=w*a.height/a.width
  c.save()
@@ -172,7 +187,7 @@ c.restore()
 if(indices.length){let series=indices[0].slice(-30),lo=Math.min(...series),hi=Math.max(...series)
 let path=new Path2D();series.forEach((v,i)=>{let x=70+i*225/(series.length-1),y=244-24*(v-lo)/(hi-lo||1);if(i)path.lineTo(x,y);else path.moveTo(x,y)})
 c.strokeStyle='#59dac1';c.lineWidth=1.55;c.lineJoin='round';c.stroke(path);path.lineTo(295,251);path.lineTo(70,251);c.fillStyle=grad(0,220,0,251,'#53e5c85e','#53e5c800');c.fill(path)}
-c.globalAlpha=ease(2.5,2.87)
+c.globalAlpha=ease(.85,1)
 const talk=lineAt(clock,slot)
 if(talk){
 const [idx,words]=talk,a=positions[idx],bw=Math.max(100,words.length*11+16),bx=Math.max(5,Math.min(395-bw,a.x-bw/2))
@@ -181,7 +196,7 @@ if(idx===7){by=469;box(144,437,134,21,'#ffffffef',11);label(words,211,452,11,nav
 else{box(bx,by,bw,23,'#fffdf7',11);c.fillStyle='#fffdf7';c.fill(new Path2D('M'+(a.x-6)+' '+(by+22)+'l6 6 6 -6Z'));label(words,bx+bw/2,by+16,11.5,navy,'center')}}
 c.restore()
 c.save();c.globalAlpha=q;c.translate(0,14*(1-q))
-box(0,541,400,300,'white',23);box(181,550,38,4,'#d7dce2',2)
+box(0,541,400,300,'white',23);box(177,549,46,5,'#b3beca',2.5)
 label('오늘의 브리핑',20,583,19);label(clock?'회의 종료':'회의 시작',282,582,13,'#007461','right');label('직원 8명  ›',378,582,13,'#546578','right')
 rows.forEach((r,i)=>{let y=619+51*i;box(20,y-25,360,.65,'#dde4e9')
 c.drawImage(faces[i],18,y-19,38,38);label(r,67,y+6,16)
@@ -191,19 +206,42 @@ c.strokeStyle='#82909c';c.lineWidth=1.8;c.stroke(new Path2D('M371 '+(y-5)+'l5 5 
 c.translate(0,-28)
 box(0,775,400,1,'#e6eaf2')
 ;['홈','시장','운용','전략','더보기'].forEach((s,i)=>{let x=i*80+40;let color=i?'#526079':'#007768';if(!i)box(16,781,48,26,'#def6f0',13);c.save();c.translate(x,794);c.strokeStyle=color;c.lineWidth=1.8;c.lineJoin='round';c.lineCap='round';c.stroke(new Path2D(['M-9 0L0 -8L9 0V8H3V2H-3V8H-9Z','M-9 -8V8H10 M-6 2L-1 -3L3 0L9 -7','M-1 -9A9 9 0 1 0 9 1H-1Z M2 -9V-2H9Q8 -8 2 -9Z','M-10 -4L0 -9L10 -4L0 1Z M-10 1L0 6L10 1M-10 5L0 10L10 5','M-7 0h1M0 0h1M7 0h1'][i]));c.restore();label(s,x,823,12,color,'center')});c.restore()
-if(p==1)return
-for(let d of [-1,1]){
-c.save();c.translate(d*202*p,0);let x=d<0?0:200
-c.shadowColor='#020a19b0';c.shadowBlur=26;box(x,0,200,840,grad(200,0,200+d*200,0,'#132e4a','#0b2039','#051427'));c.shadowBlur=0
-c.beginPath();c.rect(x,0,200,840);c.clip()
-for(let a of [9,14,178,181])box(200+d*a,0,.6,840,'#ffdd942c')
-box(199.5,0,1,840,'#bea57498')
-box(120,288,160,240,grad(0,288,0,528,'#122c4800','#122c48','#122c48','#122c4800'))
-let k=ease(0,.32);c.globalAlpha=.75+.25*k;logo(200,390,90+6*k,grad(106+52*k,326,202+52*k,442,'#d59a3e','#ffe5a4','#fff5cb','#dda443'))
-label('S Y S T E M   T R A D I N G',200,485,12,gold,'center')
-c.globalAlpha=ease(.37,.76)*(1-p);c.shadowBlur=18;c.shadowColor='#ffd588';box(199,0,2,840,'#fff2c4');c.restore()
-}}
 
+if(p<1)doors(c,p)
+}
+// Perspective projection of two doors hinged at the outer jambs.
+let surface
+function doors(c,p){
+ if(!surface){
+  surface=document.createElement('canvas');surface.width=800;surface.height=1624
+  const g=surface.getContext('2d');g.scale(2,2)
+  const bg=g.createLinearGradient(0,0,400,0)
+  ;['#061629','#16324b','#0b203e','#16324b','#061629'].forEach((v,i)=>bg.addColorStop(i/4,v))
+  g.fillStyle=bg;g.fillRect(0,0,400,812)
+  g.fillStyle='#edcd8544';for(let x of [14,18,190,210,382,386])g.fillRect(x,0,.7,812)
+  g.save();g.translate(152,340)
+  const gold=g.createLinearGradient(24,6,72,116)
+  ;['#ecaf52','#ffe9a3','#ffda7c','#e5a74c','#ffe098'].forEach((v,i)=>gold.addColorStop(i/4,v))
+  g.fillStyle=gold;g.fill(mark);g.restore()
+  g.fillStyle='#ffd58977';g.fillRect(199.5,0,1,812)
+ }
+ const a=p*Math.PI/2,co=Math.cos(a),si=Math.sin(a),f=400
+ // Project the free edge toward the vanishing point as depth increases.
+ const width=200*co/(1+200*si/f)
+ c.save()
+ for(const side of [-1,1]){
+  const hinge=side<0?0:400
+  for(let k=0;k<Math.ceil(width*2);k++){
+   const x=(k+.5)/2,u=Math.min(199.75,x/Math.max(.00001,co-x*si/f))
+   const h=812/(1+u*si/f)
+   c.drawImage(surface,Math.max(0,Math.min(799,2*(hinge-side*u)-.5)),0,1,1624,hinge-side*x-.25,406-h/2,.5,h)
+  }
+  const h=812/(1+200*si/f),edge=hinge-side*width,thick=6*Math.sin(Math.PI*p)
+  c.fillStyle='#172c42';c.fillRect(edge,406-h/2,-side*thick,h)
+  c.fillStyle='#f3ce88';c.fillRect(edge,406-h/2,-side*Math.min(1,thick),h)
+ }
+ c.restore()
+}
 const get=s=>document.querySelector(s),room=get('main'),dlg=get('dialog'),c=get('canvas').getContext('2d');c.scale(2,2)
 const crew=['한지수 팀장','나종목 대리','강빗각 과장','알파 수석연구원','강물결 실장','차곡곡 주임','김속보 기자','오분만 사원'],role=['시장 신호등','종목 신호등','빗각 파이널','ALPHA','TIDE','적립식','시장 마감','퇴근 후 5분']
 const desc=['두 지수의 신호 점수를 확인해 보세요.','80점 이상 종목을 점수순으로 모았어요.','비트코인 4시간봉의 추세 돌파를 살펴봐요.','TQQQ의 보유 비중을 기록하고 있어요.','TIDE의 목표 배분은 70%예요.','정기적으로 모은 자산을 기록해요.','미국장 마감 브리핑입니다.','모의 주문표를 종목별로 정리했어요.']
@@ -226,17 +264,17 @@ function stopMeeting(){cancelAnimationFrame(frameId);clock=0;previous=null;meetB
 function advance(now){
  if(!dlg.open&&!document.hidden&&previous!==null)clock+=Math.min(.12,(now-previous)/1000)
  previous=now
- if(clock>=17){stopMeeting();return}
+ if(clock>=6.4){stopMeeting();return}
  if(!dlg.open&&!document.hidden)draw()
  frameId=requestAnimationFrame(advance)
 }
 function meeting(){
  if(clock){stopMeeting();return}
  clock=0.001;previous=null;meetButton.setAttribute('aria-label','회의 종료')
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){clock=7;draw();return}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){clock=2;draw();return}
  frameId=requestAnimationFrame(advance)
 }
-function intro(){if(clock)stopMeeting();running=true;let start=performance.now();function step(now){let t=(now-start)/840;draw(t);if(t<2.9)id=requestAnimationFrame(step);else running=false}step(start)}
+function intro(){if(clock)stopMeeting();running=true;let start=performance.now();function step(now){let t=(now-start)/1000;draw(t);if(t<1)id=requestAnimationFrame(step);else running=false}step(start)}
 function sheet(title,note,items){
 get('#title').textContent=title;get('#note').textContent=note
 const list=get('#list');list.replaceChildren()
@@ -261,10 +299,60 @@ function strategy(){
  let s;try{s=localStorage.getItem('lastStrategy')}catch{}
  location.assign(['tide.html','five.html','bitgak.html','alpha.html','accum.html'].includes(s)?s:'tide.html')
 }
-function people(){sheet('직원별 브리핑','사무실에서 직원을 직접 눌러도 됩니다.',crew.map((v,i)=>[v,role[i],()=>staff(i)]))}
+function people(){sheet('오늘의 브리핑 · 직원 8명','사무실에서 직원을 직접 눌러도 됩니다.',crew.map((v,i)=>[v,'',()=>staff(i)]))
+ const messages=['QQQ '+values[0]+' · '+(level??'–')+'점',values[1],desc[2],desc[3],desc[4],desc[5],headline,'모의 주문 '+values[2]]
+ get('#list').querySelectorAll('button').forEach((b,i)=>{
+  const face=pics[[1,2,4,5,6,7,8,3][i]].cloneNode();face.alt=''
+  const info=document.createElement('div'),line=document.createElement('small')
+  info.textContent=crew[i]+' · '+role[i];line.textContent=messages[i];info.append(line)
+  b.replaceChildren(face,info,'›')
+ })
+}
 function settings(){sheet('투자전략실 설정','한국 시간 기준으로 조명과 인사가 바뀝니다. 종가 기준 모의 기록이며, 원금 손실이 발생할 수 있습니다.',[['앱·알림 및 내 화면','열기',go('app.html')],['기존 투자전략실','대화',go('classic.html')],['자동 전환',automatic?'선택됨':'',()=>set(-1)],...tabs.map((a,i)=>[a,slot===i?'현재 장면':'',()=>set(i)]),['출근 다시 보기','재생',()=>{dlg.close();intro()}]])}
 function set(i){automatic=i<0;slot=automatic?current():i;dlg.close();draw()}
 function hit(name,x,y,w,h,fn){let b=document.createElement('button');b.setAttribute('aria-label',name);b.style.cssText='left:'+x/4+'%;top:'+y/8.12+'%;width:'+w/4+'%;height:'+h/8.12+'%';b.onclick=fn;room.append(b);return b}
+const grip=document.createElement('button')
+grip.type='button';grip.id='brief-handle';grip.setAttribute('aria-label','오늘의 브리핑 펼치기')
+room.append(grip)
+const handle=get('dialog header')
+let drag=null,ignoreUntil=0
+function resetDrawer(){
+ dlg.style.transform=''
+ dlg.style.transition=''
+ dlg.classList.remove('pulling')
+}
+function bindPull(el,opening){
+ el.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||running||e.button!==0||(!opening&&e.target.closest('button')))return
+  drag={id:e.pointerId,y:e.clientY,opened:false,dy:0};el.setPointerCapture(e.pointerId)
+ })
+ el.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return
+  const dy=drag.dy=e.clientY-drag.y
+  if(opening&&!drag.opened&&dy<-6){
+   dlg.classList.add('pulling');people();drag.opened=true
+  }
+  if(!opening||drag.opened){
+    const h=dlg.offsetHeight
+    const lift=opening?Math.max(0,h-(room.getBoundingClientRect().bottom-el.getBoundingClientRect().top)):0
+    dlg.style.transition='none'
+    dlg.style.transform='translateY('+Math.max(0,lift+dy)+'px)'
+  }
+ })
+ function end(e){
+  if(!drag||drag.id!==e.pointerId)return
+  const d=drag;drag=null
+  if(Math.abs(d.dy)>6)ignoreUntil=performance.now()+350
+  if(opening&&!d.opened)return
+  if((opening&&d.dy>-24)||(!opening&&d.dy>48)||e.type==='pointercancel'&&opening)dlg.close()
+  dlg.style.transition='transform .18s ease-out';dlg.style.transform=''
+ }
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)
+}
+grip.onclick=()=>{if(!running&&performance.now()>ignoreUntil)people()}
+bindPull(grip,true);bindPull(handle,false)
+dlg.addEventListener('close',resetDrawer)
+
 function init(){hit('시황 전광판',25,96,285,165,market)
 ;[[58,320],[140,320],[280,320],[361,320],[203,426],[355,415],[94,495],[340,495]].forEach(([x,y],i)=>seats.push(hit(crew[i],x-36,y-34,72,68,()=>staff(i))))
 greetingButton=hit('인사',142,356,120,36,()=>staff(4));meetButton=hit('회의 시작',181,543,111,51,meeting);hit('직원 8명',292,543,108,51,people)
