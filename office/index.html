@@ -495,13 +495,6 @@ line(k*6,6,px,py,'#513539',3.4);dot(px,py,5.55,4.1,grad(py-4,8,'#aa775d','#73483
 if(i===6)gesture(i);
 mascot(i,0,stand*3.4-step*step*.72);
 if(i!==6)gesture(i);
-if(ambience&&!calmMotion.matches&&!positions[i].walk&&!conference&&[3,5,7].includes(i)){
- const phase=t*.72+i;
- for(let k of [-1,1]){
-  const y=6+Math.sin(phase+k*1.5)*1.2;
-  dot(6*k,y,3.7,2.6,grad(y-3,6,'#fffdf2','#d1c5b1'))
- }
-}
 if(i===0&&!positions[0].walk&&conference<.5)paper();
 c.restore()}
 // 2층 긴 책상 둘 (2026-12-25)
