@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=1225c">
+<link rel="stylesheet" href="assets/site.css?v=1226panel">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1d222c" media="(prefers-color-scheme: dark)">
@@ -25,8 +25,39 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="시스템 트레이딩">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<script src="assets/site.js?v=1225c"></script>
-</head>
+<script src="assets/site.js?v=1226panel"></script>
+<style>#pulse{border-radius:24px;padding:clamp(16px,4vw,28px);background:radial-gradient(ellipse at top right,#174967,transparent 68%),linear-gradient(145deg,#101f39,#0d2534);color:#fff;box-shadow:0 8px 20px #0b213c20;min-width:0}
+#pulse #asof,#pulse #summary{color:#bed1e0;font-size:13px;letter-spacing:0}
+#pulse #headline{font-size:clamp(23px,5vw,32px);color:white;margin:6px 0;line-height:1.3}
+#pulse .ixgrid{gap:0;margin:15px 0 9px;border-block:1px solid #ffffff26;padding:14px 0}
+#pulse .ix{min-width:0;--series:#52e4cf}
+#pulse .ix+.ix{border-left:1px solid #ffffff30;padding-left:clamp(12px,4vw,24px);--series:#ffc477}
+#pulse h2{display:flex;align-items:center;gap:7px;color:var(--series);font-size:15px}
+#pulse h2:before{content:'';width:17px;border-top:3px solid}
+#pulse .ix+.ix h2:before{border-top-style:dashed}
+#pulse .metric-score{font-size:clamp(32px,9vw,48px);font-weight:750;line-height:1.3;letter-spacing:-.045em}
+#pulse .metric-score small{font-size:14px;margin-left:4px;color:#dbe8f6}
+#pulse .delta{font-size:13px;color:#d2e1f1}
+#pulse .delta b{margin-left:6px;color:#ffaca6}
+#pulse .delta b.lower{color:#98caff}
+#pulse .delta b.flat{color:#ddd}
+#pulse .ix p{font-size:12px;color:#c5d5e5;margin-top:6px}
+#range:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:3px;margin-top:12px}
+#range strong{font-size:14px;margin-right:auto}
+#range button{font-size:13px;padding:7px 10px;border-radius:10px;background:none;color:#dce8f9;border:none;min-height:36px;cursor:pointer}
+#range button[aria-pressed=true]{background:#ecf6ff;color:#142f48;font-weight:bold}
+#comparison svg{width:100%;display:block;max-height:270px}
+#comparison{font-size:13px;color:#ccdeed}
+#indicesMore{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#indicesMore details{border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:14px;min-width:0}
+#indicesMore details[open]{grid-column:1/-1}
+#indicesMore summary{font-weight:700;cursor:pointer;font-size:14px}
+#indicesMore .bar{display:none}
+
+
+
+
+@media(max-width:380px){#pulse{padding:14px}#pulse .delta{font-size:12px}#range button{padding-inline:7px}#pulse .ix p{font-size:11px}}</style></head>
 <body>
 <main class="page" style="gap:32px">
 
@@ -47,9 +78,19 @@
   <div class="card"><span class="sub" style="font-size:13px" id="nowLabel">오늘 점수</span><span class="big" style="font-size:clamp(30px,8vw,40px)" id="now">–</span><span class="sub" style="font-size:13px" id="nowBand"></span></div>
   <div class="card"><span class="sub" style="font-size:13px">90점 돌파 횟수</span><span class="big" style="font-size:clamp(30px,8vw,40px)"><span id="c90">–</span><span style="font-size:18px">번</span></span><span class="sub" style="font-size:13px" id="c7080"></span></div>
   <div class="card"><span class="sub" style="font-size:13px">아무 날 샀을 때 12개월</span><span class="big" style="font-size:clamp(30px,8vw,40px)" id="base">–</span><span class="sub" style="font-size:13px" id="baseWin"></span></div>
-  <div class="card hl"><span class="hlk" style="font-size:13px">90+에서 샀을 때 12개월</span><span class="big up" style="font-size:clamp(30px,8vw,40px)" id="top">–</span><span class="sub" style="font-size:13px" id="topWin"></span></div>
+  <div class="card hl"><span class="hlk" style="font-size:13px">90점 이상 매수 · 12개월</span><span class="big up" style="font-size:clamp(30px,8vw,40px)" id="top">–</span><span class="sub" style="font-size:13px" id="topWin"></span></div>
 </section>
 
+<details class="duo" id="indexes"><summary>QQQ · SOXX 점수 비교</summary><section id="pulse" aria-label="시장 신호 비교">
+<span id="asof">종가 확인 중</span>
+<h2 class="h1" id="headline">시장 신호등</h2>
+<p id="summary">90점부터 초록불</p>
+<div class="ixgrid" id="compare-tiles" aria-live="polite">점수 확인 중</div>
+<div id="range" role="group" aria-label="거래일 기준 기간" hidden><strong>신호 점수 추이</strong></div>
+<div id="comparison"></div>
+</section>
+<section id="indicesMore" aria-label="지수별 상세 정보"></section>
+</details>
 <section class="sec" aria-label="점수대별 성과">
   <h2 class="h2">점수대별 이후 성과</h2><p id="intro"></p>
   <div id="bands" style="display:flex;flex-direction:column;gap:16px"></div>
@@ -164,11 +205,104 @@ $("intro").textContent = d.period + "을 점수 구간별로 나눠서, 그 뒤 
     b.addEventListener("click", function () { sel = b.getAttribute("data-k"); render(); });
   });
   render();
-  MD.json("data/singularity.json").then(function (sg) {
+  (window.scoreFeed=MD.json("data/singularity.json")).then(function (sg) {
     (sg.indexes || []).forEach(function (x) { LIVE[x.key] = x; });
     render();
   }).catch(function () {});
 })();
 </script>
-</body>
+<script>(function(){
+const duo=document.getElementById('indexes');
+function reveal(){if(location.hash==='#indexes'){duo.open=true;duo.scrollIntoView()}}
+reveal();window.addEventListener('hashchange',reveal);
+  var STATS = { // 과거 90+ 이후 12개월 (백테스트, 신호등 페이지와 같은 숫자)
+    qqq: { r12: 18.4, win: 74 },
+    soxx: { r12: 52.3, win: 97 }
+  };
+  var DAYS = ["일", "월", "화", "수", "목", "금", "토"];
+
+  function spark(hist) {
+    var h = hist.slice(-60), n = h.length;
+    if (n < 2) return "";
+    var pts = h.map(function (p, i) { return (i * 560 / (n - 1)).toFixed(1) + "," + (100 - p.score).toFixed(1); }).join(" ");
+    var lo = Math.round(Math.min.apply(null, h.map(function (p) { return p.score; })));
+    var hi = Math.round(Math.max.apply(null, h.map(function (p) { return p.score; })));
+    return '<figure style="margin:0;display:flex;flex-direction:column;gap:6px">' +
+      '<svg class="spark" viewBox="0 0 560 100" preserveAspectRatio="none" role="img" aria-label="최근 ' + n + '거래일 점수 추이, 최저 ' + lo + '점 최고 ' + hi + '점">' +
+      '<rect x="0" y="0" width="560" height="10" style="fill:var(--accent-soft)"></rect>' +
+      '<line x1="0" y1="10" x2="560" y2="10" style="stroke:var(--accent)" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"></line>' +
+      '<polyline fill="none" style="stroke:var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke" points="' + pts + '"></polyline></svg>' +
+      '<figcaption class="scale" style="font-family:var(--sans)"><span>' + MD.md(h[0].date) + '</span><span>최근 ' + n + '거래일 · 점선 = 90점</span><span>' + MD.md(h[n - 1].date) + "</span></figcaption></figure>";
+  }
+
+  function last90(hist) {
+    for (var i = hist.length - 1; i >= 0; i--) if (hist[i].score >= 90) return hist[i];
+    return null;
+  }
+
+  function card(ix) {
+    var h = ix.history || [], label = ix.key.toUpperCase();
+    var heat = ix.heat || {};
+    var heatCls = heat.zone === "hot" ? "red" : "";
+    var s = STATS[ix.key] || {};
+    var l90 = last90(h);
+    var tile2 = ix.key === "qqq"
+      ? '<div class="tile"><span>과거 90+ 이후 12개월</span><b>평균 ' + MD.pct(s.r12) + ' <small>승률 ' + s.win + '%</small></b></div>'
+      : '<div class="tile"><span>최근 12개월 안 90+</span><b>' + (l90 ? '있음 <small>' + MD.md(l90.date) + ' · ' + l90.score.toFixed(1) + "</small>" : "없음") + "</b></div>";
+    return '<details class="more"><summary>' + MD.esc(label) + ' 자세히</summary><div style="display:flex;flex-direction:column;gap:14px;margin-top:12px">' +
+      spark(h) +
+      '<div class="grid" style="--min:150px;gap:12px">' +
+      '<div class="tile"><span>과열 온도계 (월간 RSI)</span><b>' + (heat.value !== undefined ? heat.value.toFixed(1) : "—") + ' <small class="' + heatCls + '">' + (heat.label || "") + "</small></b></div>" + tile2 + "</div>" +
+      (ix.note ? '<p class="note" style="font-size:14px">' + MD.esc(ix.note) + "</p>" : "") +
+      "</div></details>";
+  }
+
+  function compareScores(q,s) {
+    const box=document.getElementById('comparison'),controls=document.getElementById('range');
+    if(!q||!s)return;
+    const map=x=>new Map((x.history||[]).filter(p=>Number.isFinite(p.score)&&/^\d{4}-\d{2}-\d{2}$/.test(p.date)).map(p=>[p.date,p.score]));
+    const a=map(q),b=map(s),dates=[...a.keys()].filter(d=>b.has(d)).sort();
+    if(dates.length<2){box.textContent='같은 날짜의 비교 기록이 부족해요.';return}
+    controls.hidden=false;
+    function paint(n){
+      const days=dates.slice(-n),values=days.flatMap(d=>[a.get(d),b.get(d)]);
+      const low=Math.max(0,Math.floor((Math.min(80,...values)-4)/10)*10),high=Math.max(90,Math.ceil((Math.max(...values)+2)/10)*10);
+      const x=i=>9+282*i/(days.length-1),y=v=>12+115*(high-v)/(high-low);
+      const line=(m,color,dash)=>'<polyline fill="none" stroke="'+color+'" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="'+dash+'" points="'+days.map((d,i)=>x(i)+','+y(m.get(d))).join(' ')+'"/><circle cx="291" cy="'+y(m.get(days.at(-1)))+'" r="3.5" fill="'+color+'"/>';
+      const ticks=[...new Set([low,Math.floor((low+high)/2),90,high])].map(v=>'<path d="M9 '+y(v)+'h282" stroke="'+(v===90?'#72dfab':'#ffffff33')+'" stroke-dasharray="3 4"/><text x="301" y="'+(y(v)+4)+'" fill="'+(v===90?'#72dfab':'#c1d3e1')+'">'+v+'</text>').join('');
+      box.innerHTML='<svg viewBox="0 0 328 155" font-size="11" role="img" aria-label="최근 '+days.length+'거래일 QQQ와 SOXX 신호 점수 비교">'+ticks+line(a,'#52e4cf','none')+line(b,'#ffc477','5 4')+'<g fill="#c1d3e1"><text x="9" y="149">'+MD.md(days[0])+'</text><text x="291" y="149" text-anchor="end">'+MD.md(days.at(-1))+'</text></g></svg>';
+      for(const btn of controls.querySelectorAll('button'))btn.setAttribute('aria-pressed',String(+btn.value===n));
+    }
+    for(const n of [10,30,60]){
+      if(n>dates.length)continue;
+      const btn=document.createElement('button');btn.value=n;btn.textContent=n+'일';btn.onclick=()=>paint(n);controls.appendChild(btn)
+    }
+    paint(dates.length>=30?30:dates.length>=10?10:dates.length)
+  }
+  function scoreTile(ix){
+    const hist=ix.history||[],p=hist.at(-2)?.score,delta=Number.isFinite(p)?+(ix.score-p).toFixed(1):null;
+    return '<article class="ix"><h2>'+MD.esc(ix.key.toUpperCase())+'</h2><div class="metric-score">'+ix.score.toFixed(1)+'<small>점</small></div><div class="delta">전일 대비<b class="'+(delta<0?'lower':delta?'':'flat')+'">'+(delta===null?'—':MD.signed(delta)+'점')+'</b></div><p>'+ (ix.score>=90?'초록불 구간': '90점까지 '+(90-ix.score).toFixed(1)+'점')+'</p></article>'
+  }
+  window.scoreFeed.then(function (sg) {
+    var ix = (sg.indexes || []).filter(x=>Number.isFinite(x.score)).sort((a,b)=>a.key.localeCompare(b.key));
+    if(!ix.length)throw Error("missing scores");
+    document.getElementById("compare-tiles").innerHTML = ix.map(scoreTile).join("");
+    document.getElementById("indicesMore").innerHTML=ix.map(card).join("");
+    var q = ix.filter(function (x) { return x.key === "qqq"; })[0], s = ix.filter(function (x) { return x.key === "soxx"; })[0];
+    compareScores(q,s);
+    var date = (q || s || {}).date;
+    if (date) {
+      var dd = new Date(date + "T00:00:00");
+      document.getElementById("asof").textContent = date.replace(/-/g, ".") + " (" + DAYS[dd.getDay()] + ") 미국장 마감 기준";
+    }
+    var inZone = ix.filter(function (x) { return x.score >= 90; }).map(function (x) { return x.key.toUpperCase(); });
+    var best = Math.max.apply(null, ix.map(function (x) { return x.score; })), who = ix.filter(function (x) { return MD.lampName(x.score) === MD.lampName(best); }).map(function (x) { return x.key.toUpperCase(); });
+    document.getElementById("headline").innerHTML = (best < 80 ? "아직 빨간불" : MD.esc(who.join("·")) + " " + MD.lampName(best)) + MD.lamp(best);
+    document.getElementById("summary").textContent = "80점부터 노란불 · 90점부터 초록불";
+  }).catch(function () {
+    document.getElementById("compare-tiles").innerHTML = '<p class="loading">신호등을 불러오지 못했어요.</p>';
+  });
+
+
+})();</script></body>
 </html>

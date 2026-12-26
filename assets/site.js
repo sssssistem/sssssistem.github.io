@@ -130,11 +130,33 @@
       shortcut.textContent=caption+'  ›';
       briefing.appendChild(shortcut);
     }
-    const label = document.createElement("label");
-    label.className = "strategy-choice";
-    label.innerHTML = '<span>전략 선택</span><select aria-label="전략 선택">' +
-      group.map(([url,name])=>'<option value="'+url+'"'+(url===PAGE?' selected':'')+'>'+name+'</option>').join("")+'</select>';
-    label.querySelector("select").onchange = e => location.assign(e.target.value);
+    const label=document.createElement('button');
+    label.type='button';
+    label.className='strategy-choice';
+    label.setAttribute('aria-haspopup','dialog');
+    label.setAttribute('aria-expanded','false');
+    label.innerHTML='<span>전략 선택</span><strong>'+group[i][1]+'　⌄</strong>';
+    const sheet=document.createElement('dialog');
+    sheet.className='strategy-sheet';
+    sheet.id='strategy-switch';
+    sheet.setAttribute('aria-labelledby','switch-title');
+    label.setAttribute('aria-controls',sheet.id);
+    const people=['강물결 실장','오분만 사원','강빗각 과장','알파 수석연구원','차곡곡 주임'];
+    sheet.innerHTML='<div class="grip"></div><header><h2 id="switch-title">전략 선택</h2><button type="button" aria-label="닫기">×</button></header>'+
+      group.map(([url,name],k)=>'<a href="'+url+'" data-view="'+url.split('.')[0]+'" '+(k===i?'aria-current="page"':'')+'><img alt="" width="46" height="46" src="assets/c_'+url.split('.')[0]+'.webp"><span><b>'+name+'</b><small>'+people[k]+'</small></span><em>'+(k===i?'✓':'›')+'</em></a>').join('');
+    const close=()=>sheet.close();
+    sheet.querySelector('button').onclick=close;
+    sheet.querySelector('[aria-current]').onclick=e=>{e.preventDefault();close()};
+    sheet.addEventListener('click',e=>{
+      if(e.target===sheet&&e.clientY<sheet.getBoundingClientRect().top)close()
+    });
+    let startY=null;
+    sheet.addEventListener('touchstart',e=>{startY=sheet.scrollTop===0&&e.touches.length===1?e.touches[0].clientY:null},{passive:true});
+    sheet.addEventListener('touchend',e=>{if(startY!==null&&e.changedTouches[0].clientY-startY>75&&sheet.scrollTop===0)close();startY=null});
+    sheet.addEventListener('close',()=>{label.setAttribute('aria-expanded','false');label.focus({preventScroll:true})});
+    label.onclick=()=>{sheet.showModal();label.setAttribute('aria-expanded','true')};
+    window.addEventListener('pagehide',()=>{if(sheet.open)close()});
+    document.body.appendChild(sheet);
     main.prepend(label);
   }
   function periodStats(rows,days) {
@@ -191,6 +213,22 @@
     return 100*(held.reduce((s,x)=>s+x.value-x.cash,0)/cost-1);
   }
   function enhance(main){
+    if(PAGE==='stocks.html'){
+      const q=byId('q'),detail=byId('detail');
+      if(q)q.placeholder='종목명 또는 티커 검색';
+      if(detail){
+        function refreshStock(){
+          const head=detail.querySelector('.head'),score=head?.querySelector('.gauge .big');
+          if(!score)return;
+          const value=parseFloat(score.textContent);
+          head.dataset.signal=value>=90?'green':value>=80?'amber':'red';
+          const chips=head.querySelector('.chips');
+          if(chips)head.appendChild(chips);
+        }
+        new MutationObserver(refreshStock).observe(detail,{childList:true});
+        refreshStock();
+      }
+    }
     if(!main)return;
     const page=PAGE.split('.')[0];
     main.setAttribute('data-view',page);
@@ -201,18 +239,12 @@
       if(!request){missing();return}
       request.then(fn).catch(missing);
     }
-    if(page==='market'||page==='score'){
+    if(page==='score'){
       on('data/singularity.json',sg=>{
         const indexes=sg.indexes||[];
         function spark(ix){
           const values=(ix.history||[]).map(p=>p.score).filter(Number.isFinite).slice(-30);
           return values.length<2?'':'<div class="signal-trend"><small>최근 '+values.length+'개 점수</small>'+plot(values,null,'점수 추이',true)+'</div>'
-        }
-        if(page==='market'){
-          document.querySelectorAll('#indexes .ix').forEach((item,i)=>{
-            if(indexes[i])item.querySelector('.bar')?.insertAdjacentHTML('afterend',spark(indexes[i]));
-          });
-          return
         }
         const box=document.createElement('div');
         box.className='signal-box';

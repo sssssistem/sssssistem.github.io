@@ -249,6 +249,8 @@ body.dk{--mint:#bacdef;--soft:#344259}
  #dock .detail.say.mini #mobileQuote{font-size:14px}
  #feelingHint{padding:4px 0 12px;font-size:11px}
 }
+#scene .detail.say.mini{width:max-content;max-width:min(64%,245px);padding:8px 12px;border-radius:16px;box-shadow:0 3px 12px #12264430}
+#scene .detail.say.mini #mobileQuote{font-size:clamp(12px,3.45cqw,15px);min-height:0;line-height:1.45;overflow-wrap:anywhere}
 </style>
 <header><div><i></i><strong>SSISTEM</strong><small>시스템 트레이딩</small><time id="clock"></time></div></header>
 <main><script>
@@ -1248,7 +1250,7 @@ b.style.left=l+'px';b.style.top=(center?75:(p.y-33*p.size-6)/4.04)+'%';
 b.style.setProperty('--tip',x-l+b.offsetWidth/2-7+'px')}
 const staffPages=[
  ['뉴스 보러가기','market.html#news'],
- ['시장 신호등 보기','market.html#indexes'],
+ ['시장 신호등 보기','score.html#indexes'],
  ['개별주 신호등 보기','stocks.html'],
  ['TIDE 운용 보기','tide.html'],
  ['주문표 보러가기','five.html#orders'],
@@ -1402,11 +1404,16 @@ more.onclick=()=>{const on=document.body.classList.toggle('more');more.setAttrib
 det.classList.add('say');const tail=document.createElement('i');tail.className='tail';det.append(tail);scene.append(det);
 const dock=document.createElement('div');dock.id='dock';scene.after(dock);
 const narrow=matchMedia('(max-width:640px)');
-function dockSpeech(){(narrow.matches?dock:scene).append(det)}
+function dockSpeech(){
+ const host=narrow.matches&&!det.classList.contains('mini')?dock:scene;
+ if(det.parentElement!==host)host.append(det);
+}
+new MutationObserver(()=>{dockSpeech();place()}).observe(det,{attributes:true,attributeFilter:['class']});
+new ResizeObserver(()=>place()).observe(det);
 dockSpeech();narrow.addEventListener('change',()=>{dockSpeech();place()});
 let side=null,who=-1;
 const base=place;
-place=function(){base();if(narrow.matches)return;
+place=function(){base();if(det.parentElement===dock)return;
  const btn=buttons[active];if(!btn)return;
  const sr=scene.getBoundingClientRect(),br=btn.getBoundingClientRect(),W=sr.width,H=sr.height,bw=det.offsetWidth,bh=det.offsetHeight,gap=12;
  const cx=br.left-sr.left+br.width/2,top=br.top-sr.top+br.height*.18,bottom=br.bottom-sr.top;
@@ -1414,7 +1421,7 @@ place=function(){base();if(narrow.matches)return;
  if(who!==active||side==='up'&&!upFits||side==='down'&&!downFits){side=upFits?'up':downFits?'down':(top>H-bottom?'up':'down');who=active}
  let y=side==='up'?top-bh-gap:bottom+gap;y=Math.max(2,Math.min(H-bh-2,y));
  let x=Math.max(4,Math.min(W-bw-4,cx-bw/2));
- det.style.left=x+'px';det.style.top=y+'px';det.classList.toggle('below',side==='down');
+ det.style.left=x+'px';det.style.top=y+'px';if(det.classList.contains('below')!==(side==='down'))det.classList.toggle('below',side==='down');
  det.style.setProperty('--tx',Math.max(16,Math.min(bw-16,cx-x))+'px');
 };
 addEventListener('resize',()=>{who=-1;place()});
