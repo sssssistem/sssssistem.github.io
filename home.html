@@ -28,12 +28,13 @@
 <main><canvas width=800 height=1624 aria-label="시스템 트레이딩 투자전략실"></canvas></main>
 <dialog aria-labelledby=title><header><b id=title></b><button aria-label=닫기>×</button></header><p id=note></p><div id=list></div></dialog>
 <script>
+;(() => {
 const mark=new Path2D("M79 0 Q80 10 67 15 L17 36 Q0 43 1 65 L31 77 L38 73 L14 63 L76 38 Q113 22 79 0 M12 119 Q-5 99 23 87 L77 64 L63 58 L63 47 L88 58 Q108 78 80 89 Z")
 const names=['S&P 500','나스닥','다우'],delta=v=>100*(v.at(-1)/v.at(-2)-1),pct=v=>(delta(v)>0?'+':'')+delta(v).toFixed(2)+'%'
 const rows=['시장 신호등','종목 신호등','모의 주문']
 const lamp=n=>n>=90?'초록불':n>=80?'노란불':'빨간불'
 const color=n=>n==null?'#a1aab4':n>=90?'#18b585':n>=80?'#f1aa20':'#ef534c'
-let indices=[],scores=[],orders=[],stocks=[],values=['–','–','–'],headline='마감 집계 중',date='',stockDate='',orderDate='',level=null,top=null,count=0,green=0
+let indices=[],scores=[],orders=[],stocks=[],values=['–','–','–'],headline='마감 집계 중',date='',stockDate='',orderDate='',level=null,highestStockScore=null,count=0,green=0
 const valid=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)
 function update([prices,signal,universe,book]){
  const us=prices?.us
@@ -47,7 +48,7 @@ function update([prices,signal,universe,book]){
  count=list.length;stockDate=count&&valid(universe.date)?universe.date:''
  stocks=list.filter(x=>x.score>=80).sort((a,b)=>b.score-a.score)
  green=stocks.filter(x=>x.score>=90).length
- top=stockDate?(stocks[0]?.score??0):null
+ highestStockScore=stockDate?(stocks[0]?.score??0):null
  orderDate=valid(book?.close_date)&&Array.isArray(book.items)&&book.items.every(x=>Array.isArray(x?.orders))?book.close_date:''
  orders=orderDate?book.items.map(x=>[x.ticker,x.orders.length]):[]
  values=[level==null?'확인 중':lamp(level),!stockDate?'확인 중':green?'초록불 '+green+'개':stocks.length?'노란불 '+stocks.length+'개':'80점 이상 없음',orderDate?orders.reduce((a,x)=>a+x[1],0)+'건':'확인 중']
@@ -184,7 +185,7 @@ box(0,541,400,300,'white',23);box(181,550,38,4,'#d7dce2',2)
 label('오늘의 브리핑',20,583,19);label(clock?'회의 종료':'회의 시작',282,582,13,'#007461','right');label('직원 8명  ›',378,582,13,'#546578','right')
 rows.forEach((r,i)=>{let y=619+51*i;box(20,y-25,360,.65,'#dde4e9')
 c.drawImage(faces[i],18,y-19,38,38);label(r,67,y+6,16)
-if(i<2)box(221,y-5,11,11,color(i?top:level),6)
+if(i<2)box(221,y-5,11,11,color(i?highestStockScore:level),6)
 label(values[i],241,y+6,16,i===2?'#007364':navy)
 c.strokeStyle='#82909c';c.lineWidth=1.8;c.stroke(new Path2D('M371 '+(y-5)+'l5 5 -5 5'))})
 c.translate(0,-28)
@@ -275,14 +276,15 @@ if(first&&!matchMedia('(prefers-reduced-motion: reduce)').matches)intro();else d
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&automatic&&!running){slot=current();draw()}})}
 const paths=['office-b','c_index','c_stock','c_five','c_bitgak','c_alpha','c_tide','c_accum','c_news']
 Promise.all(paths.map(async name=>{const im=new Image();im.src='assets/'+name+'.webp';await im.decode();return im})).then(a=>{
- pics=a;init();get('#loading').hidden=true
+ pics=a;init();get('#loading').hidden=true;get('#loading').style.display='none'
  setInterval(()=>{if(document.hidden)return
  if(automatic&&slot!==current()&&!running){slot=current();draw()}
  if(Date.now()-lastLoad>300000)refresh()
  },60000)
  window.addEventListener('pageshow',()=>{if(Date.now()-lastLoad>60000)refresh()})
-}).catch(()=>{get('#loading').hidden=false;get('#loading a').textContent='기존 투자전략실 열기'})
+}).catch(error=>{console.error(error);get('#loading').style.display='block';get('#loading').hidden=false;get('#loading a').textContent='기존 투자전략실 열기'})
 refresh()
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})
 
+})();
 </script></body></html>
