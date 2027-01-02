@@ -29,7 +29,7 @@
 .whyHead a{font-size:.9rem}
 #headList{min-height:42px}
 .listGuide{font-size:.88rem;color:var(--muted);margin-top:15px}
-.building .stockBtn{grid-template-columns:minmax(0,1fr) 72px 181px;padding:15px 0}
+.building .stockBtn{grid-template-columns:minmax(0,1fr) 181px;padding:15px 0}
 .assetName{min-width:0}
 .assetName b{font-size:1.045rem;font-weight:720}
 .assetResult{display:flex;align-items:center;justify-content:flex-end;gap:13px;min-width:0}
@@ -73,7 +73,7 @@
  .whyGrid>button[data-reason=old] img{height:57px}
  .whyHint{grid-column:1/-1}
  .whyGrid b{font-size:1.49rem}
- .building .stockBtn{grid-template-columns:minmax(0,1fr) 57px 153px;gap:6px}
+ .building .stockBtn{grid-template-columns:minmax(0,1fr) 153px;gap:6px}
  .assetResult{gap:7px}
  .assetResult .light{min-width:70px}
  .stockItem{gap:5px}
@@ -89,7 +89,7 @@
  .whyGrid b{font-size:1.24rem}
  .whyGrid b small{font-size:.865rem}
  .whyHint{display:none}
- .building .stockBtn{grid-template-columns:minmax(0,1fr) 55px 82px;gap:6px;padding:11px 0}
+ .building .stockBtn{grid-template-columns:minmax(0,1fr) 82px;gap:6px;padding:11px 0}
  .assetResult{flex-direction:column-reverse;gap:4px;align-items:flex-end}
  .assetResult .light{min-width:auto}
  .assetName b{font-size:1rem}
@@ -112,7 +112,7 @@
  .whyMini .whyGrid{gap:5px}
 }
 @media(max-width:400px){
- .building .stockBtn{grid-template-columns:minmax(0,1fr) 48px 69px;gap:4px}
+ .building .stockBtn{grid-template-columns:minmax(0,1fr) 69px;gap:4px}
  .building .stockBtn .assetFloor{font-size:.8rem}
  .building .stockItem .star{width:31px}
  .whyName,.whyGrid>a .whyName{font-size:.81rem}

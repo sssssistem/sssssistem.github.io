@@ -6,7 +6,7 @@ function lastWeeklyGreen(m,breadth){
 }
 const residents=[
  ['index','한지수 팀장'],['stock','나종목 대리'],['bitgak','강빗각 과장'],['alpha','알파 수석연구원'],
- ['tide','강물결 실장'],['accum','차곡곡 주임'],['news','김속보 기자'],['five','오분만 사원']
+ ['tide','강물결 실장'],['accum','차곡곡 주임'],['news','김속보 기자']
 ];
 function briefingModel(m,breadth,replay,latest){
  const prior=lastWeeklyGreen(m,breadth);
@@ -26,7 +26,7 @@ function briefingModel(m,breadth,replay,latest){
   [0,ticker+' '+scoreText+'이에요. '+['빨간불이에요.','노란불로 표시돼요.','깊게 눌린 구간이에요.'][level]],
   [4,['그럼 종목들도 비슷한가요?','종목 중에 초록불도 있나요?','종목들도 같이 눌렸나요?'][level]],
   [1,green?total+'개 중 '+green+'개가 초록불이에요.':day(week)+'엔 노란불 '+yellow+'개, 초록불은 없어요.'],
-  [7,['점수가 낮으면 무조건 비싼가요?','90점이 되면 오를까요?','초록불이면 이제 오를까요?'][level]],
+  [5,['점수가 낮으면 무조건 비싼가요?','90점이 되면 오를까요?','초록불이면 이제 오를까요?'][level]],
   [3,level===0?'점수는 평소에 비해 얼마나 눌렸는지 보여 줘요.':'매수 추천은 아니에요. 더 떨어질 수 있어요.'],
   [2,'추세선을 넘었는지도 따로 봐야겠네요.'],
   [4,'좋아요. 지난 기록도 같이 살펴봐요.']
@@ -40,7 +40,6 @@ function dayBoards(m){
  ];
  if(!m.past){
   a.splice(1,0,{name:'모의 운용',date:cut(book.start)+' ~ '+cut(book.asof),main:pct(totalReturn),note:'S&P 500 '+pct(spReturn)+' · 낙폭 '+pct(book.now.mdd),link:'#office/performance',color:'#ffdb89'});
-  a.push({name:'퇴근 후 5분',date:cut(SIM.orders.date)+' 종가',main:'주문표 '+nOrder+'건',note:'매수 '+countOrders('buy')+'건 · 매도 '+countOrders('sell')+'건',link:'#strategy/five',color:'#ffb991'});
  }
  return a;
 }
@@ -51,11 +50,10 @@ function staffMemo(m){
   [m.ticker+' '+m.scoreText+' · '+names[m.level],m.signal,'지수 신호등'],
   [weekly,m.stock,m.past?'당시 종목':'종목 신호등'],
   ['4시간마다 선을 살펴봐요.','#strategy/bitgak','빗각 파이널'],
-  [m.past?'TQQQ 투자 비중을 조절해요.':'출력 '+fnum(al.pct)+'로 가동 중!','#strategy/alpha','ALPHA'],
-  [m.past?'네 시장의 물때를 따로 봐요.':sea?tideTitle(sea):'네 항구 모두 썰물이에요.','#strategy/tide','TIDE'],
+  [m.past?'TQQQ와 SOXL 비중을 조절해요.':holdText+(al.pct>0?'이에요.':'예요.'),'#strategy/alpha','ALPHA'],
+  [m.past?'네 시장의 물때를 따로 봐요.':openMarkets()+(sea?'이에요.':'예요.'),'#strategy/tide','TIDE'],
   [m.past?'시장에 눌림이 오면 나눠 모아요.':'한도 '+apr.cap+'% 중 '+fnum(apr.principal)+' 모았어요.','#strategy/accum','적립식'],
-  [m.green?'초록불 이후 성적을 볼까요?':'내가 산 날은 무슨 불이었을까요?',m.green?m.stock:'#signals/lookup',m.green?'초록불 이후 수익률':'매수일 복기'],
-  [m.past?'퇴근길에 주문표를 확인해요.':nOrder?'주문 '+nOrder+'건, 한 정거장이면 돼요!':'주문이 없으니 오늘은 영화 한 편!','#strategy/five','퇴근 후 5분']
+  [m.green?'초록불 이후 성적을 볼까요?':'내가 산 날은 무슨 불이었을까요?',m.green?m.stock:'#signals/lookup',m.green?'초록불 이후 수익률':'매수일 복기']
  ];
 }
 function lobbyHelp(){
@@ -78,8 +76,8 @@ function lobbyLineup(){
  return `<section class="lobbyRoster"><div class="briefTop"><h2>최근 근무 소식</h2><a href="#office">근무표 보기</a></div>
  <div class="snaps">${teams.map(t=>{
     const c=shiftBook[t.key],s=c.scenes[c.index];
-    const tag={tide:'현금 대기',five:'주문 '+nOrder+'건',bitgak:'추세선 측량',alpha:'출력 '+fnum(al.pct),accum:'원금 '+fnum(apr.principal)};
-    return `<a class="snap" href="${navTeam(t.key)}"><span class="snapArt">${shiftImage(s,'loading="lazy"')}</span><span><strong>${c.person}</strong><small>${tag[t.key]}</small></span></a>`
+    const tag={tide:openMarkets(),bitgak:'추세선 관찰',alpha:al.pct>0?'투자 '+fnum(al.pct,0):'현금 대기',accum:'시험 중'};
+    return `<a class="snap" href="${navTeam(t.key)}"><span class="snapArt">${shiftImage(s,'loading="lazy"')}</span><span><strong>${t.name}</strong><small>${tag[t.key]}</small></span></a>`
  }).join('')}</div></section>`;
 }
 function lobby(){
@@ -252,8 +250,7 @@ function makeCompany(room,talk){
 [3.88,[358,341,68],[205,338,46],[205,375,46],[284,390,46],[281,426,48]],
 [0,[209,460,80]],
 [1.65,[355,436,57],[282,433,49],[286,469,50],[295,517,53]],
-[.1,[91,510,66],[128,510,57]],
-[0,[336,510,65],[211,520,57]]
+[.1,[91,510,66],[128,510,57]]
 ]
 const clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>clamp(v)**2*(3-2*clamp(v))
 function position(i,time){

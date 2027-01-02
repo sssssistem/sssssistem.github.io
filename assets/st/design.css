@@ -178,7 +178,7 @@ dialog::backdrop{background:#0c203d85;backdrop-filter:blur(3px)}
 .filters .soft{min-height:40px;padding:7px 15px;border-radius:22px}
 #headList{padding:6px 0 10px}
 .stockItem{display:flex;gap:15px;align-items:center;border-top:1px solid var(--line)}
-.stockBtn{flex:1;min-width:0;display:grid;align-items:center;gap:12px;grid-template-columns:minmax(0,1fr) 80px 86px;padding:14px 0;text-align:left}
+.stockBtn{flex:1;min-width:0;display:grid;align-items:center;gap:12px;grid-template-columns:minmax(0,1fr) 86px;padding:14px 0;text-align:left}
 .stockBtn div>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stockBtn small{font-size:.87rem;margin-top:2px}
 .stockBtn:hover b{color:var(--accent)}
@@ -247,7 +247,7 @@ dialog::backdrop{background:#0c203d85;backdrop-filter:blur(3px)}
  .entry{gap:7px;grid-template-columns:minmax(135px,1fr) minmax(140px,.94fr) auto}
  .issueBtn{padding:10px 13px}.inputLine{gap:6px;padding:0 11px}
  .listing{padding:17px}
- .stockBtn{grid-template-columns:minmax(0,1fr) 65px 77px;gap:6px}.metrics small{font-size:.83rem}
+ .stockBtn{grid-template-columns:minmax(0,1fr) 77px;gap:6px}.metrics small{font-size:.83rem}
  .resultGrid{grid-template-columns:39% minmax(0,1fr);gap:16px}
  .actions button{font-size:.9rem;padding:10px}.resultInfo{padding:21px}
  .roomText{padding:16px}.roomText h2{font-size:1.28rem}
@@ -331,7 +331,7 @@ dialog::backdrop{background:#0c203d85;backdrop-filter:blur(3px)}
  .note,.examples,.events .meta,.resultInfo .meta{font-size:.89rem}
  .examples{gap:8px}.examples b{width:100%;font-size:1rem}.examples .soft{font-size:.82rem;min-height:37px;padding:7px 10px}
  .filters{gap:4px}.filters .soft{font-size:.84rem;padding:6px 10px;min-height:38px}
- .stockItem{gap:3px}.stockBtn{grid-template-columns:minmax(0,1fr) 50px 70px;gap:6px}
+ .stockItem{gap:3px}.stockBtn{grid-template-columns:minmax(0,1fr) 70px;gap:6px}
  .stockBtn .light{font-size:.94rem}.stockBtn small,.stockBtn>span:nth-child(2){font-size:.81rem}
  .stockHero{padding:15px}.stockHero img{width:75px}.stockHero b{font-size:1.43rem}
  .officeSummary{padding:18px;gap:18px 5px;font-size:.87rem}.officeSummary>div:first-child b{font-size:2rem}
@@ -357,7 +357,7 @@ dialog::backdrop{background:#0c203d85;backdrop-filter:blur(3px)}
  .heroReplay{padding:4px 12px}.heroReplay .textBtn,#method{font-size:.8rem}
  .sectionTitle h2{font-size:1.11rem}.entry{grid-template-columns:minmax(0,1fr) minmax(116px,46%)}
  .entry .calendar .ic{display:none}.issue{padding:14px}.tick .ic{display:none}
- .filters .soft{font-size:.78rem;padding:5px 8px}.stockBtn{grid-template-columns:minmax(0,1fr) 46px 63px}
+ .filters .soft{font-size:.78rem;padding:5px 8px}.stockBtn{grid-template-columns:minmax(0,1fr) 63px}
  .docks small{font-size:.72rem}.entry .inputLine{padding-inline:8px}.actions button{font-size:.82rem;padding-inline:8px}
 }
 @media(prefers-reduced-motion:no-preference){

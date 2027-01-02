@@ -93,7 +93,7 @@ function filteredStocks(rows,term,floor,cause,favorites){
 function stockRow([t,name,en,n,sector,type,w]){
  const floor=floorMap[floorOf(n)][0];
  return `<div class="stockItem"><button class="stockBtn" data-stock="${esc(t)}" aria-label="${esc(t+' '+name+' '+floor+' '+names[kind(n)]+' '+n.toFixed(1)+'점'+(w?' '+byCause[w.t].title:''))}">
- <div class="assetName"><b>${esc(name)}</b><small>${esc(t)} · ${esc(sector)}</small></div><span class="assetFloor">${floor}</span>
+ <div class="assetName"><b>${esc(name)}</b><small>${esc(t)} · ${esc(sector)}</small></div>
  <span class="assetResult">${badgeHtml(w)}${mark(n,n.toFixed(1)+'점')}</span></button>${star(t)}</div>`;
 }
 function floorDisplay(pool){

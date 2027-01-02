@@ -74,8 +74,8 @@ function watchChanges(data,tickers){
   var menus = [
     ["홈", [["home.html","홈"]], "M3 10 12 3l9 7v11h-6v-7H9v7H3Z"],
     ["신호등", [["score.html","시장 신호등"],["stocks.html","종목 신호등"],["records.html","신호 기록"]], "M5 7h14a5 5 0 0 1 0 10H5A5 5 0 0 1 5 7 M7 12h.1 M12 12h.1 M17 12h.1"],
-    ["운용", [["overview.html","운용"]], "M10 3a9 9 0 1 0 11 11H10ZM14 2v8h8a9 9 0 0 0-8-8Z"],
-    ["전략", [["tide.html","TIDE"],["five.html","퇴근 후 5분"],["bitgak.html","빗각 파이널"],["alpha.html","ALPHA"],["accum.html","적립식"]], "M3 7l9-4 9 4-9 4ZM3 12l9 4 9-4M3 17l9 4 9-4"],
+    ["운용", [["home.html#office","운용"]], "M10 3a9 9 0 1 0 11 11H10ZM14 2v8h8a9 9 0 0 0-8-8Z"],
+    ["전략", [["tide.html","TIDE"],["home.html#strategy/alpha","ALPHA"],["bitgak.html","빗각 파이널"],["accum.html","적립식"]], "M3 7l9-4 9 4-9 4ZM3 12l9 4 9-4M3 17l9 4 9-4"],
     ["더보기", [["app.html","앱·알림"]], "M4 12h1m6 0h1m6 0h1"]
   ];
   var personal = ["내 화면", [["my_tide.html","TIDE 전체"],["my_deungdae.html","등대"],["my_bitgak.html","빗각 지금"]]];
@@ -151,7 +151,7 @@ function watchChanges(data,tickers){
       'five.html':['배정 15%','오늘 주문표','주문표'],
       'bitgak.html':['배정 15%','최근 매매','최근 매매'],
       'alpha.html':['기록 중','매매 기록','매매 기록'],
-      'accum.html':['기록 중','모은 기록','모은 기록']
+      'accum.html':['시험 중','모은 기록','모은 기록']
     }[PAGE];
     const speaker=main.querySelector('.hero2 .say img');
     const briefing=main.querySelector('.hero2 .say > div');
@@ -182,9 +182,9 @@ function watchChanges(data,tickers){
     sheet.id='strategy-switch';
     sheet.setAttribute('aria-labelledby','switch-title');
     label.setAttribute('aria-controls',sheet.id);
-    const people=['강물결 실장','오분만 사원','강빗각 과장','알파 수석연구원','차곡곡 주임'];
+    const people=['강물결 실장','알파 수석연구원','강빗각 과장','차곡곡 주임'],face=url=>url.split('/').pop().split('.')[0];
     sheet.innerHTML='<div class="grip"></div><header><h2 id="switch-title">전략 선택</h2><button type="button" aria-label="닫기">×</button></header>'+
-      group.map(([url,name],k)=>'<a href="'+url+'" data-view="'+url.split('.')[0]+'" '+(k===i?'aria-current="page"':'')+'><img alt="" width="46" height="46" src="assets/c_'+url.split('.')[0]+'.webp"><span><b>'+name+'</b><small>'+people[k]+' · '+['70%','15%','15%','기록 중','기록 중'][k]+'</small></span><em>'+(k===i?'✓':'›')+'</em></a>').join('');
+      group.map(([url,name],k)=>'<a href="'+url+'" data-view="'+face(url)+'" '+(k===i?'aria-current="page"':'')+'><img alt="" width="46" height="46" src="assets/c_'+face(url)+'.webp"><span><b>'+name+'</b><small>'+people[k]+' · '+['70%','15%','15%','시험 중'][k]+'</small></span><em>'+(k===i?'✓':'›')+'</em></a>').join('');
     const close=()=>sheet.close();
     sheet.querySelector('button').onclick=close;
     sheet.querySelector('[aria-current]').onclick=e=>{e.preventDefault();close()};

@@ -7,8 +7,7 @@ const sidewalk=[
  ['tide','강물결',455,947,219,-1,.73],
  ['stock','나종목',687,968,234,0,.88],
  ['alpha','알파',912,942,213,0,.38],
- ['five','오분만',1119,931,190,1,.07],
- ['accum','차곡곡',1328,937,179,1,.57]
+ ['accum','차곡곡',1135,937,179,1,.57]
 ];
 function crosswalkCrew(interactive=true){
  const tag=interactive?'button':'span';

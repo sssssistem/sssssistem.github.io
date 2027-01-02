@@ -73,15 +73,9 @@ function settingsPage(){
    <button type="button" data-do="risk" aria-haspopup="dialog">${ic('risk')}<span>투자 위험 안내</span>${ic('right')}</button>
    <button type="button" data-do="ledger">${ic('office')}<span>모의 운용 계산 기준</span>${ic('right')}</button>
   </section>
-  <section class="box prefLinks" aria-label="앱과 전체 기록">
+  <section class="box prefLinks" aria-label="앱과 지난 기록">
    <a href="app.html">${ic('settings')}<span>앱 설치와 푸시 알림</span>${ic('right')}</a>
-   <a href="classic.html">${ic('house')}<span>기존 투자전략실</span>${ic('right')}</a>
-   <a href="score.html">${ic('light')}<span>지수별 신호 기록</span>${ic('right')}</a>
-   <a href="market.html">${ic('list')}<span>시장 브리핑</span>${ic('right')}</a>
-   <a href="overview.html">${ic('office')}<span>운용 장부 전체 보기</span>${ic('right')}</a>
-   <a href="records.html">${ic('calendar')}<span>신호 기록</span>${ic('right')}</a>
-   <a href="stocks.html">${ic('star')}<span>종목 상세 기록</span>${ic('right')}</a>
-   <a href="#strategy/five/trades">${ic('clock')}<span>퇴근 후 5분 주문표</span>${ic('right')}</a>
+   <a href="records.html">${ic('calendar')}<span>지난 신호 달력</span>${ic('right')}</a>
   </section>
  </div>`;
  for(const input of $$('input[name="appearance"]',view))input.onchange=()=>chooseTheme(input.value);

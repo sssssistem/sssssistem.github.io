@@ -1,19 +1,19 @@
 'use strict';
 // Hashes remain shareable. Only changing the employee mounts a new scene.
 const StrategyTabs=(()=>{
- const types={tide:'매매 기록',five:'주문표',bitgak:'월별 기록',alpha:'매매 기록',accum:'적립 기록'};
  const detailBox=content=>`<section class="strategyNotes box shelf">${content}</section>`;
- const notice=t=>riskNotice(t.key==='five'?'모의 주문은 매수 추천이 아니에요':'매수 추천이 아니에요',t.risk);
+ const notice=t=>riskNotice('매수 추천이 아니에요',t.risk);
  const team=key=>teams.find(t=>t.key===key)||teams[0];
  const path=(key,tab)=>navTeam(key,tab==='status'?'':tab);
+ // Links shared before the four tabs became two still open the right panel.
+ const home={trades:'status',logic:'about',test:'about'};
  const money=n=>Number.isFinite(n)?'$'+n.toFixed(2):'—';
  const num=(n,d=1)=>Number.isFinite(n)?pct(n,d):'—';
  const dateLabel=s=>typeof s==='string'?esc(fmt(s)):'—';
 
  function mount(key,section){
    const t=team(key),idx=teams.indexOf(t);
-   const links=[['status','운용 현황'],['trades',types[t.key]],['logic','운용 원리'],['test','과거 시험']];
-   const jump=t.key==='tide'?'':`<a class="recordJump" href="${path(t.key,'trades')}">${ic('list')} ${types[t.key]} 전체 보기 ${ic('right')}</a>`;
+   const links=[['status','현황 · 기록'],['about','원리 · 과거 시험']];
    view.innerHTML=`${shiftHeading(t)}
     <div class="strategyTabs" data-team="${t.key}" role="tablist" aria-label="${t.name} 세부 정보">
      ${links.map(([id,title])=>`<a href="${path(t.key,id)}" role="tab" id="book-${id}" aria-controls="pane-${id}" data-section="${id}">${title}</a>`).join('')}
@@ -21,8 +21,9 @@ const StrategyTabs=(()=>{
     ${links.map(([id])=>`<section role="tabpanel" aria-labelledby="book-${id}" class="strategyPane" tabindex="0" id="pane-${id}" hidden></section>`).join('')}
     <div class="returnOffice"><a href="#office">${ic('office')} 근무표 보기</a><a href="#office/performance">조합 성과 보기</a></div>`;
    $('#pane-status').innerHTML=`<div class="strategyGrid"><div class="reportCol">
-     ${[tideView,fiveView,slopeView,alphaView,accumView][idx]()}
-   </div><div class="strategyAside">${detailBox(workLog(t)+jump)}</div></div>`;
+     ${[tideView,alphaView,slopeView,accumView][idx]()}
+   </div><div class="strategyAside">${detailBox(workLog(t))}<div id="records" class="recordContent"></div></div></div>`;
+   fillRecords($('#records'),t);
    const bar=$('.strategyTabs');
    $('#pickTeam').onclick=()=>chooser(t.key,bar.dataset.active==='status'?'':bar.dataset.active);
    bar.onkeydown=e=>{
@@ -45,13 +46,12 @@ const StrategyTabs=(()=>{
    const bar=$('.strategyTabs',view),t=team(key);
    if(!bar||bar.dataset.team!==t.key)return false;
    const tabs=$$('[role=tab]',bar);
-   const active=tabs.find(a=>a.dataset.section===section)||tabs[0];
+   const active=tabs.find(a=>a.dataset.section===(home[section]||section))||tabs[0];
    const id=active.dataset.section,panel=$('#'+active.getAttribute('aria-controls'));
    const prev=bar.dataset.active;
    const moveFocus=prev&&(bar.contains(document.activeElement)||document.activeElement.closest('.strategyPane'));
    const top=$('.fieldHeading',view).getBoundingClientRect().bottom;
-   if(!panel.hasChildNodes())fill(panel,t,id);
-   if(t.key==='five'&&id==='trades')refreshOrders(panel);
+   if(!panel.hasChildNodes())fill(panel,t);
    for(const a of tabs){
      const selected=a===active;
      a.setAttribute('aria-selected',String(selected));
@@ -62,31 +62,22 @@ const StrategyTabs=(()=>{
    $$('[data-crew]',view).forEach(a=>a.href=path(a.dataset.crew,id));
    document.title=t.name+' '+active.textContent+' · 시스템 트레이딩';
    if(moveFocus)active.focus({preventScroll:true});
-   if(prev&&top<0)window.scrollTo(0,0);
+   if(section==='trades'){const box=$('#records');requestAnimationFrame(()=>{if(box.isConnected)box.scrollIntoView({block:'start'})})}
+   else if(prev&&top<0)window.scrollTo(0,0);
    return true;
  }
 
- function fill(panel,t,id){
+ function fill(panel,t){
    panel.classList.add('recordContent');
-   if(id==='logic'){
-     const steps=t.rules.map(([n,d])=>`<dt>${n}</dt><dd>${d}</dd>`).join('');
-     panel.innerHTML=detailBox(`<h3>${t.lead}</h3><dl class="howTo">${steps}</dl>`);
-   }else if(id==='test'){
-     panel.innerHTML=detailBox(testBox(t.key,t.test,t.caution))+(t.key==='alpha'?alphaComparison():'');
-   }else if(t.key==='tide'){
-     const host=document.createElement('div');
-     panel.append(host);
-     mountTideLog(host);
-     tideLookup(host);
-   }else if(t.key==='alpha')panel.innerHTML=alphaRecords();
-   else if(t.key==='accum'){
-     panel.innerHTML=detailBox(workLog(t,true))+detailBox(`<h3>종목별 배분</h3>
-      <p class="since">${fmt(apr.d)} 기준 · ${apr.pit?'적립 중':'적립 대기'}</p>
-      <table class="flowTable"><thead><tr><th>종목</th><th>매수 배분</th><th>계좌 비중</th></tr></thead>
-      <tbody>${apr.mix.map(x=>`<tr><td>${esc(x.name||x.t)}</td><td>${fnum(x.w)}</td><td>${fnum(x.v)}</td></tr>`).join('')}</tbody></table>`);
-   }else if(t.key==='bitgak')panel.innerHTML=detailBox(workLog(t,true));
-   else if(t.key==='five')panel.innerHTML='<div class="orderSheet"></div>';
+   const steps=t.rules.map(([n,d])=>`<dt>${n}</dt><dd>${d}</dd>`).join('');
+   panel.innerHTML=detailBox(`<h3>${t.lead}</h3><dl class="howTo">${steps}</dl>`)
+     +detailBox(testBox(t.key,t.test,t.caution))+(t.key==='alpha'?alphaComparison():'');
    panel.insertAdjacentHTML('beforeend',notice(t));
+ }
+ // Every record appears once, under the current state.
+ function fillRecords(host,t){
+   if(t.key==='tide'){mountTideLog(host);tideLookup(host)}
+   else if(t.key==='alpha')host.innerHTML=alphaRecords();
  }
 
  // The lookup is independent of the trade filter. Candidates never count as fills.
@@ -167,82 +158,19 @@ const StrategyTabs=(()=>{
  }
  function alphaRecords(){
    const fills=(al.history.fills||[]).slice(0,20);
-   const history=fills.filter(r=>r.d<book.start),paper=fills.filter(r=>r.d>=book.start);
-   const table=rows=>rows.length?`<table class="flowTable executionLog">
-    <thead><tr><th>체결일</th><th>구분</th><th>체결가</th><th>전후 비중</th></tr></thead>
-    <tbody>${rows.map(r=>`<tr><td>${dateLabel(r.d)}</td><td>${esc(r.kind)}</td><td>${money(r.c)}</td><td>${esc(r.wb)}% → ${esc(r.wa)}%</td></tr>`).join('')}</tbody></table>`:'<p>이 기간의 공개 체결 기록이 없어요.</p>';
-   const calls=al.recent.slice().reverse().map(r=>`<tr><td>${dateLabel(r.d)}</td><td>${r.type==='buy'?'매수':'매도'}</td><td>${money(r.c)}</td></tr>`).join('');
-   const dates=new Map(SIM.tide.map(r=>[r.date,r.value]));
-   const shadow=al.shadow.map(r=>[r.date,r.value,dates.get(r.date)]);
-   return detailBox(`<h3>TQQQ 모의 체결</h3>
+   const since=al.history.fills?.some(r=>r.d>=book.start)?book.start:'';
+   const now=since?fills.filter(r=>r.d>=since):[],past=since?fills.filter(r=>r.d<since):fills;
+   const table=rows=>`<table class="flowTable executionLog">
+    <thead><tr><th>체결일</th><th>상품</th><th>구분</th><th>체결가</th><th>전후 비중</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr><td>${dateLabel(r.d)}</td><td>${esc(r.t||'TQQQ')}</td><td>${esc(r.kind)}</td><td>${money(r.c)}</td><td>${esc(r.wb)}% → ${esc(r.wa)}%</td></tr>`).join('')}</tbody></table>`;
+   const soon=[['TQQQ',al.next],['SOXL',al.nextSoxl]].filter(x=>x[1]).map(([n,k])=>n+' '+(k==='buy'?'매수':'매도'));
+   return detailBox(`<h3>모의 체결</h3>
     <p class="since">${dateLabel(al.asof)} 기준 · 종가에 신호를 확인하고 다음 거래일 시가에 체결해요.</p>
-    ${metricRow([[al.est?'비중 추정':'보유 비중',fnum(al.pct)],['평균 단가',money(al.avg)],['모의 체결',paper.length+'건']])}
-    ${table(paper)}
-    <p class="fineprint">공개된 최근 20건 중 ${dateLabel(book.start)}부터의 모의 기록이에요.</p>
-    ${history.length?`<details class="recordFold"><summary>이전 과거 시험 체결 ${history.length}건</summary>${table(history)}</details>`:''}
-    <details class="recordFold"><summary>매수·매도 예고</summary>
-    <p>예고일의 종가와 모의 체결 가격은 다를 수 있어요.</p>
-    ${al.next?`<p>다음 미국장 시가 모의 ${al.next==='buy'?'매수':'매도'} 예정</p>`:''}
-    ${calls?`<table class="flowTable"><thead><tr><th>예고일</th><th>구분</th><th>종가</th></tr></thead><tbody>${calls}</tbody></table>`:'<p>예고가 없어요.</p>'}</details>`)
-   +detailBox(`<h3>TIDE에 ALPHA를 넣으면?</h3>
-    <p class="since">나스닥에만 ALPHA를 적용한 별도 모의 기록이에요.</p>
-    ${comparisonChart(shadow,'ALPHA 적용','기본 TIDE')}`);
+    ${metricRow([['TQQQ',fnum(al.tqqq,0)],['SOXL',fnum(al.soxl,0)],['현금',fnum(100-Math.round(al.tqqq)-Math.round(al.soxl),0)]])}
+    ${soon.length?`<p><b>다음 미국장 시가 모의 ${soon.join(', ')} 예정</b></p>`:''}
+    ${now.length?table(now):`<p>${dateLabel(book.start)}부터는 아직 체결이 없어요.</p>`}
+    ${past.length?`<details class="recordFold"><summary>이전 과거 시험 체결 ${past.length}건</summary>${table(past)}</details>`:''}
+    <p class="fineprint">비중은 ALPHA 자금 안에서의 비중이에요. 최근 20건까지 보여 줘요.</p>`);
  }
-
- // Keep the same US-session expiry rule as the standalone five.html sheet.
-  function orderExpired(cd) {
-    var OFF = ["2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"], HALF = ["2026-12-24", "2027-11-26"];
-    var x = new Date(cd + "T12:00:00Z"), iso;
-    do { x.setUTCDate(x.getUTCDate() + 1); iso = x.toISOString().slice(0, 10); } while (x.getUTCDay() % 6 === 0 || OFF.indexOf(iso) >= 0);
-    var p = {}; new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date()).forEach(function (q) { p[q.type] = q.value; });
-    return p.year + "-" + p.month + "-" + p.day + " " + p.hour + ":" + p.minute >= iso + (HALF.indexOf(iso) >= 0 ? " 13:00" : " 16:00");
-  }
-
- function refreshOrders(panel){
-   const host=$('.orderSheet',panel);
-   const {date,usd,rows,updated,fee}=SIM.orders;
-   const expired=orderExpired(date);
-   if(expired||!Number.isFinite(usd)||usd<=0){
-     host.innerHTML=detailBox(`<h3>새 모의 주문표를 기다리고 있어요</h3>
-      <p>${dateLabel(date)} 종가 기준 주문표는 ${expired?'적용할 장이 끝났어요.':'수량 계산에 필요한 자료가 없어요.'} 이전 주문 가격과 수량은 숨겼어요.</p>`)+detailBox(workLog(teams[1]));
-     return;
-   }
-   if($('input',host))return;
-   host.innerHTML=detailBox(`<h3>다음 미국장 모의 주문표</h3>
-    <p class="since">${dateLabel(date)} 종가 기준 · 수수료 ${esc(fee)}%</p>
-    <label class="orderCapital"><b>모의 투자금 ($)</b><input aria-label="모의 투자금 달러" type="number" inputmode="decimal" min="0" step="any"></label>
-    <p class="fineprint">모델 계좌 금액에 비례해 수량을 계산해요. 1주 미만은 0주로 표시해요. 모의 주문은 실제로 전송되지 않아요.</p>
-    <div class="orderLines"></div>
-    <details class="recordFold"><summary>모델 계좌의 보유 비중</summary>
-     <div class="orderMix"></div><p class="fineprint">금액은 입력한 모의 투자금에 맞춘 종목별 보유액이에요. USD는 ETF 티커예요.</p>
-    </details>
-    <p class="fineprint">${esc(updated)} 갱신 · 실제 체결 여부와 수량은 다를 수 있어요.</p>`);
-   const input=$('input',host);
-   let saved;
-   try{saved=localStorage.getItem('five_inv')}catch{}
-   input.value=saved&&Number.isFinite(+saved)&&+saved>=0?saved:Math.round(usd);
-   function update(){
-     if(orderExpired(date)){refreshOrders(panel);return}
-     const ratio=Math.max(0,input.valueAsNumber||0)/usd;
-     $('.orderLines',host).innerHTML=rows.map(r=>{
-       const lines=r.lines.map(o=>{
-         const quantity=Number.isFinite(o.qty)?Math.floor(o.qty*ratio+1e-9):null;
-         return `<tr><td>${o.side==='buy'?'매수':'매도'}</td><td>${esc(o.kind)}</td>
-          <td>${Number.isSafeInteger(quantity)?quantity.toLocaleString('ko-KR')+'주':'—'}</td><td>${money(o.price)} ${esc(o.cond)}</td></tr>`;
-       }).join('');
-       return `<h4>${esc(r.ticker)} <small>${r.lines.length}건</small></h4>${lines?
-         `<table class="flowTable"><thead><tr><th>구분</th><th>방식</th><th>수량</th><th>가격 조건</th></tr></thead><tbody>${lines}</tbody></table>`
-         :`<p>${esc(r.note||'모의 주문이 없어요.')}</p>`}`;
-     }).join('');
-     $('.orderMix',host).innerHTML=`<table class="flowTable"><thead><tr><th>ETF</th><th>보유 비중</th><th>모의 금액</th></tr></thead><tbody>
-     ${rows.map(r=>`<tr><td>${esc(r.ticker)}</td><td>${Number.isFinite(r.ratio)?fnum(r.ratio):'—'}</td><td>${Number.isFinite(r.invested*ratio)&&r.invested!==null?'$'+Math.round(r.invested*ratio).toLocaleString('ko-KR'):'—'}</td></tr>`).join('')}</tbody></table>`;
-   }
-   input.oninput=()=>{try{localStorage.setItem('five_inv',input.value)}catch{}update()};
-   update();
- }
- document.addEventListener('visibilitychange',()=>{
-   const panel=$('#pane-trades',view);
-   if(!document.hidden&&panel&&!panel.hidden&&$('.orderSheet',panel))refreshOrders(panel);
- });
  return {mount,select};
 })();

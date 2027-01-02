@@ -185,19 +185,14 @@ function signalPage(section,week,term){
  const counts=closeCounts;
  view.innerHTML=signalTabs(false)+heroMarkup()+`<div class="studies">
  <section class="box marketStudy" id="marketStudy" aria-live="polite"></section>
- <section class="box streetCounts" aria-label="최근 미국 종목 신호">
- <div class="readHead"><h2>미국 주식 ${stockClose.stocks.length}종목</h2><span>${fmt(stockClose.date)} 종가</span></div>
- <div class="stockLights">${counts.map((n,i)=>`<button data-fl="${i}" class="${lamps[i]}"><span>${mark(i*10+75)}</span><strong>${n}<small>개</small></strong><small>${['80점 미만','80점대','90점 이상'][i]}</small></button>`).join('')}</div>
- ${reasonsPanel(true)}
- <div class="openBuilding"><span>${mascot('stock')}<b>${counts[2]?'초록불이 켜진 종목을 살펴보세요.':'이날은 초록불이 없었어요.'}</b></span><a href="#signals/stocks">전체 종목 보기</a></div>
- </section></div>`+comparePanel()+issueBox();
+ <a class="box toStocks" href="#signals/stocks">${mascot('stock')}<span><b>종목 신호등 보기</b><small>${fmt(stockClose.date)} 종가 · ${stockClose.stocks.length}종목 중 초록불 ${counts[2]}개</small></span>${ic('right')}</a>
+ </div>`+comparePanel()+issueBox();
  drawMarket(section==='records'||section==='lookup');
  mountCrosswalk($('#hero'),Living);
  $('#chooseDay').onclick=timeMachine;
  $$('[data-market]').forEach(b=>b.onclick=()=>{const latest=chosenDate===data.market[activeMarket].history.at(-1)[0];activeMarket=+b.dataset.market;
    if(latest)chosenDate=data.market[activeMarket].history.at(-1)[0];drawMarket()});
- $$('[data-fl]').forEach(b=>b.onclick=()=>go('#signals/stocks/'+lamps[+b.dataset.fl]));
- bindIssue();
+  bindIssue();
  const dated=section==='records'&&data.breadth.some(r=>r[0]===week&&r[3]);
  if(section==='records'&&!dated){reviewMode='total';reviewWeek=''}
  const ready=bindReview(dated?week:'',term||4);

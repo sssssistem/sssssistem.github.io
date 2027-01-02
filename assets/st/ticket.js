@@ -159,7 +159,7 @@ function attachTrace(r){
  probe(n)
 }
 async function drawTicket(r,canvas){
- const masc=new Image();masc.src='assets/c_'+['news','five','stock'][r.k]+'.webp';
+ const masc=new Image();masc.src='assets/c_'+['news','accum','stock'][r.k]+'.webp';
  await Promise.all([document.fonts.ready,masc.decode().catch(()=>null)]);
  canvas.width=1600;canvas.height=1860;
  const g=canvas.getContext('2d');g.scale(2,2);
