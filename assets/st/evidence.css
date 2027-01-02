@@ -1,0 +1,161 @@
+/* Meaning first, then the history. */
+.heroCopy{gap:19px;padding-block:30px}
+.heroReplay{order:6}
+.hero h1{font-size:clamp(2.6rem,4vw,3.52rem)}
+.hero .kicker{margin-bottom:2px}
+#remaining{font-size:1rem}
+.meaning{line-height:1.5;max-width:410px;font-size:1rem;letter-spacing:-.03em}
+.meaning b,.meaning strong{display:block}
+.meaning b{font-weight:760}
+.meaning strong{font-weight:540;color:var(--ink);font-size:.96rem;line-height:1.5;letter-spacing:-.03em}
+[data-lamp=green] .talk{top:39%}
+[data-lamp=green] .walker:nth-of-type(3){z-index:83}
+.eyeline{font-size:.95rem;color:var(--accent);font-weight:730;margin-bottom:6px}
+.marketStudy,.review{padding:28px 32px;margin-top:20px}
+.marketStudy{display:grid;grid-template-columns:1fr 1fr;gap:20px 36px;align-items:center}
+.marketQuestion h2{font-size:clamp(1.32rem,1.97vw,1.7rem);text-wrap:balance}
+.marketQuestion p:last-child{font-size:1.04rem;line-height:1.52;color:var(--muted);margin-top:9px}
+.marketQuestion b{color:var(--ink);font-weight:740}
+.pairFigures{padding:2px 4px 0}
+.pairFigures>div{display:grid;align-items:center;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:right}
+.pairFigures>div>:first-child{text-align:left}
+.pairHead,.comparison thead{color:var(--muted);font-size:.93rem}
+.pairHead{padding:0 13px 6px}
+.pairHead b{font-weight:600}
+.pairRow{padding:8px 13px;border-radius:12px;font-weight:680}
+.pairRow:nth-child(2){background:var(--fresh)}
+.pairRow b{font-size:1.3rem;font-weight:790}
+.marketNote,.marketNote>div{display:flex;gap:10px;align-items:flex-start}
+.marketNote{grid-column:1/-1;justify-content:space-between;flex-wrap:wrap;padding-top:17px;border-top:1px solid var(--line);color:var(--muted);font-size:.94rem}
+.marketNote .ic{width:18px;height:18px;margin-top:2px;color:var(--accent)}
+.marketNote b{color:var(--ink)}
+.marketNote details[open]{width:100%}
+.marketNote summary,.methodNotes summary{font-size:.93rem;font-weight:660;color:var(--muted);cursor:pointer;padding-block:1px}
+.marketNote details p,.methodNotes p{color:var(--muted);font-size:1rem;margin-top:9px;line-height:1.65}
+.marketNote details p{max-width:900px}
+.stockMeaning{font-size:1rem;line-height:1.5;margin-bottom:16px}
+#weekPanel{scroll-margin-top:16px}
+.reviewTop,.reviewControls,.weekPick,.termBtns,.reviewLink{display:flex;align-items:center}
+.reviewTop,.reviewControls{justify-content:space-between;flex-wrap:wrap;gap:14px}
+.reviewTop .seg button{min-width:105px}
+.reviewControls{margin-top:16px;gap:8px}
+.termBtns{gap:6px}
+.termBtns button{color:var(--muted);background:var(--pale);font-weight:660;border-radius:11px;min-height:41px;padding:6px 16px;font-size:.95rem;white-space:nowrap}
+.termBtns button[aria-pressed=true]{background:var(--fresh);color:var(--accent);font-weight:760;box-shadow:inset 0 0 0 1px var(--accent)}
+.weekPick{position:relative;background:var(--pale);border-radius:12px;white-space:nowrap}
+.weekPick .ic{position:absolute;pointer-events:none;left:14px;font-size:.86rem}
+.weekPick select{width:100%;cursor:pointer;position:relative;font-size:1rem;font-weight:660;background:transparent;border:0;appearance:none;min-height:43px;border-radius:12px;padding:7px 40px 7px 41px;}
+.weekPick option{background:var(--card);color:var(--ink)}
+.weekPick:after{content:"";position:absolute;pointer-events:none;right:16px;top:calc(50% - 7px);width:8px;height:8px;border-bottom:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
+.reviewBody{margin-top:14px}
+.reviewScope{color:var(--muted);font-size:.93rem;line-height:1.5}
+.verdict{margin-top:14px;background:var(--pale);font-weight:555;padding:17px 21px;border-radius:14px;line-height:1.55;font-size:1.08rem}
+.verdict b{font-weight:775}
+.comparison{border-collapse:collapse;width:100%;margin:13px 0 12px;table-layout:fixed;font-size:1.02rem}
+.comparison th,.comparison td{text-align:right;font-weight:610;padding:14px 16px;line-height:1.33;border-bottom:1px solid var(--line)}
+.comparison th:first-child{text-align:left;width:36%}
+.comparison td{font-size:1.22rem;font-weight:745}
+.comparison td:nth-child(2),.comparison th:nth-child(2){background:color-mix(in srgb, var(--fresh) 61%,transparent)}
+.comparison thead th:nth-child(2){border-radius:14px 14px 0 0}
+.comparison thead .light{gap:6px}
+.methodNotes{margin-top:10px}
+.reviewLink{margin:17px auto 0;background:var(--fresh);color:var(--accent);padding-inline:24px}
+.weekResults{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.weekResults>p{margin:4px 0 12px}
+.weekGrid{display:grid;grid-template-columns:1fr 1fr;max-height:min(62dvh,545px);overflow:auto;gap:0 28px;padding-right:10px}
+.weekGrid>a,.weekGrid>div{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 4.6rem 5.25rem;align-items:center;gap:4px;border-top:1px solid var(--line);padding:12px 8px;text-align:right}
+.weekGrid>a:hover,.weekGrid>a:focus-visible{background:var(--pale)}
+.weekGrid>*>span:nth-child(2){color:var(--muted);font-size:.96rem}
+.weekName{min-width:0;text-align:left;display:flex;flex-direction:column;align-items:start}
+.weekName b{max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.weekName small{font-size:.87rem}
+#latestMature{margin-top:15px}
+@media(min-width:761px) and (max-width:1150px){
+ .heroCopy{gap:13px;padding:21px 3% 21px 6%}.hero h1{font-size:clamp(2.04rem,4.15vw,3.1rem)}
+ .heroStats{gap:9px}.heroStats strong{font-size:1.68rem}
+ #remaining{font-size:.92rem}
+ .meaning{font-size:1rem}.meaning strong{font-size:.94rem}
+ .marketStudy{gap:14px;grid-template-columns:1fr 1fr}
+ .marketStudy,.review{padding:22px}
+ .pairRow,.pairHead{padding-inline:10px}
+ .pairRow{font-size:.92rem}.pairRow b{font-size:1.14rem}
+ .marketQuestion h2{font-size:1.3rem}.marketQuestion p:last-child{font-size:1rem}
+ .who h2{font-size:1.3rem}
+}
+@media(max-width:920px) and (min-width:761px){
+ .hero{grid-template-columns:45% 55%}
+ .heroCopy{padding-inline:5% 2%}
+ .scene{display:flex;justify-content:center}
+ .city{flex:none;width:auto;height:100%;min-height:0;position:absolute;right:-12%;aspect-ratio:1296/828}
+ .city:before{width:36%}
+ .hero .scale{display:none}
+ .heroTools .seg button{min-width:54px}
+ .who h2{font-size:1.19rem}.who img{display:none}
+ .entry{grid-template-columns:1fr 135px auto}
+ .pairFigures>div{gap:4px}
+ .weekGrid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ .hero h1{font-size:clamp(1.64rem,7vw,2.3rem)}
+ .hero .kicker{font-size:.88rem}
+ #remaining{font-size:.835rem}
+ .meaning{order:4;background:var(--card);max-width:none;padding:15px 17px 9px;text-wrap:pretty;font-size:1rem}
+ .meaning b{margin-bottom:3px;letter-spacing:-.04em}
+ .meaning strong{font-size:.94rem;color:var(--muted)}
+ .heroReplay{padding:4px 16px 6px;position:relative}
+ .heroReplay:before{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;background:var(--line)}
+ [data-lamp=green] .talk{top:39%;left:42%;font-size:.8rem}
+ .marketStudy,.review{padding:19px 17px;margin-top:14px}
+ .marketStudy{display:block}.marketQuestion h2{font-size:clamp(1.14rem,5.4vw,1.47rem)}
+ .marketQuestion p:last-child{font-size:1rem;margin-top:6px}
+ .eyeline{font-size:.93rem;margin-bottom:5px}
+ .pairFigures{margin-top:15px;padding:0}
+ .pairFigures>div{gap:5px;grid-template-columns:1fr .88fr 1fr}
+ .pairHead,.pairRow{padding-inline:9px;font-size:.89rem}
+ .pairRow b{font-size:1.15rem}
+ .marketNote{margin-top:8px;font-size:.9rem;padding-top:12px}
+ .marketNote>div{gap:7px}
+ #replayBreadth a{width:100%}
+ .reviewTop{display:block}
+ .reviewTop h2{font-size:clamp(1.13rem,5.25vw,1.42rem)}
+ .reviewTop .seg{margin-top:16px;width:100%}.reviewTop .seg button{flex:1;min-height:37px}
+ .reviewControls{margin-top:10px}
+ .termBtns,.weekPick{width:100%}
+ .termBtns button{flex:1;min-height:40px;padding:7px 2px;font-size:.9rem}
+ .reviewScope{font-size:.89rem}
+ .verdict{font-size:1rem;padding:13px 14px;margin-top:10px}
+ .comparison{font-size:.92rem}
+ .comparison th,.comparison td{padding:11px 5px;letter-spacing:-.045em;vertical-align:middle}
+ .comparison thead{font-size:.89rem}
+ .comparison td{font-size:1.03rem}
+ .comparison th:first-child{width:37%;padding-left:0}.comparison th:last-child,.comparison td:last-child{padding-right:0;width:32%}
+ .comparison th:nth-child(2),.comparison td:nth-child(2){text-align:center}
+ .comparison thead .light i{width:8px;height:8px}
+ .weekGrid{grid-template-columns:1fr;padding-right:0}
+ .weekGrid>a,.weekGrid>div{grid-template-columns:minmax(0,1fr) 3.45rem 4.8rem;padding-inline:0}
+ .weekGrid>*>span:nth-child(2){font-size:.9rem}
+ .weekGrid>*>strong{font-size:1rem}
+ .reviewLink{width:100%}
+ .who h2{font-size:clamp(1.06rem,4.98vw,1.35rem)}
+}
+@media(max-width:380px){
+ .hero h1{font-size:1.45rem}
+ #remaining{font-size:.79rem}
+ .review,.marketStudy{padding:17px 14px}
+ .pairFigures>div{padding-inline:6px}
+ .meaning{padding-inline:14px}
+ .who{gap:8px}
+ .heroReplay .textBtn,#method{font-size:.875rem}
+}
+@media(max-width:345px){
+ .hero h1{font-size:1.3rem}
+ .heroText{gap:2px;padding-inline:11px}
+ .heroStats strong{font-size:1.18rem}
+ .heroReplay .ic{display:none}
+ .who img{display:none}
+}
+
+.termBtns button{text-align:center}
+.counts{white-space:nowrap;margin-left:5px}
+.meaning strong,.marketQuestion p:last-child{text-wrap:pretty}
+@media(max-width:760px){.counts{display:block}.reviewScope .counts{margin:2px 0 0}.hero .meaning strong{font-size:1rem}}

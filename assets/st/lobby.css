@@ -1,0 +1,224 @@
+/* The lobby and the engraved display use the same proportions as the company artwork. */
+:root{--nightDesk:#112945;--badgeGold:#ffda8b}
+nav{gap:clamp(15px,2.4vw,36px)}
+header .tools .circle:focus-visible{outline-offset:-2px}
+.headquarters{--gutter:clamp(18px,2.2vw,30px)}
+main.headquarters{margin-top:24px;min-height:auto}
+.foyer{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.14fr);align-items:start;gap:clamp(20px,2.4vw,32px)}
+.roomVista{width:100%;position:relative;isolation:isolate;aspect-ratio:400/556;overflow:hidden;background:#132339;border-radius:25px;box-shadow:0 10px 30px #152a4b12;container-type:inline-size;user-select:none}
+.lobbyWall,.roomCast,.castSeats{position:absolute;inset:0;height:100%;width:100%;pointer-events:none}
+.lobbyWall{width:200.14%;max-width:none}
+.evening .lobbyWall,[data-night] .lobbyWall{left:-100.14%}
+.roomCast{z-index:1}
+.castSeats{z-index:2}
+.castSeats button{position:absolute;border-radius:35%;pointer-events:auto;-webkit-user-select:none;outline-offset:1px}
+.castSeats button:focus-visible{outline-color:#ffe5a4;box-shadow:0 0 0 6px #14263ebb}
+/* Inside of the gold frame on each 752 × 1045 wall. The horizontal lines
+   converge from (59,190)–(576,234) to the level lower edge at y=485.
+   Project the entire screen, including its hit targets, about its lower left. */
+.roomBoard{position:absolute;z-index:3;left:7.846%;bottom:53.589%;width:74.2%;height:28.23%;
+ transform-origin:0 100%;transform:perspective(100cqw) rotateY(12.2406deg) scaleX(1.114306);
+ touch-action:pan-y pinch-zoom;color:white}
+.dispatch{position:absolute;inset:5% 0 20%;font-size:3.6cqw}
+.dispatch>a,.dispatch>button{display:flex;width:100%;height:100%;padding:0 3.65cqw;flex-direction:column;align-items:stretch;justify-content:center;line-height:1.14;gap:1.9cqw;letter-spacing:-.035em}
+.dispatch>a:focus-visible,.dispatch>button:focus-visible{outline-color:var(--badgeGold);border-radius:8px}
+.tickerTop{display:flex;align-items:center;justify-content:space-between;color:#eceef6;font-weight:620;text-shadow:0 0 12px #fff1}
+.tickerTop b{font-size:4.19cqw;color:#ffda8d;font-weight:725}
+.tickerTop span{font-size:4.02cqw}
+.broadcastMain{font-size:6.93cqw;font-weight:820;color:var(--display-color);display:flex;align-items:center;justify-content:space-between;letter-spacing:-.052em;line-height:1.1;text-shadow:0 0 3cqw color-mix(in srgb,var(--display-color) 18%,transparent)}
+.broadcastNote{font-size:3.92cqw;font-weight:620;color:#f4f7ff;letter-spacing:-.032em}
+.miniLamps{display:flex;align-items:center;gap:.86cqw;background:#212833;padding:1cqw 1.24cqw;border-radius:5cqw}
+.miniLamps i{background:#434c58;width:2.9cqw;aspect-ratio:1;border-radius:50%}
+.miniLamps .lit{background:var(--display-color);box-shadow:0 0 2.2cqw var(--display-color)}
+.bulletins{position:absolute;bottom:.15cqw;left:0;right:0;display:flex;justify-content:center;align-items:center}
+.bulletins button{width:11.5cqw;height:10.25cqw;display:grid;place-items:center;border-radius:8px}
+.bulletins button:before{content:'';width:1.6cqw;height:1.6cqw;background:#808897;border-radius:12px;transition:width .2s}
+.bulletins [aria-pressed=true]:before{width:5cqw;background:#ffdc89}
+#advanceBoard{gap:2.3cqw}
+.discussion{font-size:4.8cqw;letter-spacing:-.035em;line-height:1.38;color:#fff;font-weight:735;text-wrap:balance}
+.turnProgress{background:#ffd27c;border-radius:12px;height:.8cqw;position:absolute;top:110%;max-width:92%}
+#roomTalk{position:absolute;top:65.3%;z-index:4;left:50%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap}
+#roomTalk a,#roomTalk button{display:inline-flex;align-items:center;justify-content:center;gap:1.3cqw;background:#fffdf6;color:#14243b;border-radius:20cqw;padding:1.1cqw 3.4cqw;min-height:6.9cqw;font-size:3.42cqw;font-weight:730;letter-spacing:-.04em;box-shadow:0 1cqw 3cqw #50260f33}
+#roomTalk .ic{width:3.25cqw;height:3.25cqw;stroke-width:2.2}
+#roomTalk:after{content:"";position:absolute;left:51%;top:98%;border:1.4cqw solid transparent;border-top-color:#fffdf6;pointer-events:none}
+.briefPane{min-width:0}
+.briefTop,.briefControls,.fundLabel,.fundMore,.fundLabel button,.fundMore span,.briefTop button,.briefSwitch,#briefReplay,.briefEntry,.briefEntry strong,.meetButtons,#boardWords,.annualPair{display:flex;align-items:center}
+.briefTop,.briefControls,.fundMore,.meetButtons,.annualPair{justify-content:space-between}
+.briefTop h1{font-size:clamp(1.7rem,2.55vw,2.05rem)}
+.briefTop h2{font-size:1.32rem}
+.briefTop button{min-height:45px;border-radius:14px;background:var(--nightDesk);padding:9px 17px;color:#fff;gap:6px;font-weight:720;letter-spacing:-.03em;flex-shrink:0}
+.briefTop button[aria-pressed=true]{background:#ffe0a0;color:#14263f}
+.briefTop button .ic{width:17px;color:#ffda86}
+.briefTop button[aria-pressed=true] .ic{color:inherit}
+[data-night] .briefTop button:not([aria-pressed=true]){background:#2c4261}
+/* Keep the label inside the room while the arrow stays on the speaker. */
+#roomTalk[data-side]{top:var(--speaker-y);left:0;width:100%;transform:none;display:flex;pointer-events:none}
+#roomTalk[data-side] a{position:relative;left:var(--speaker-x);pointer-events:auto;width:max-content;max-width:94cqw;transform:translateX(clamp(calc(3cqw - var(--speaker-x)), -50%, calc(97cqw - var(--speaker-x) - 100%)));font-size:3.4cqw;line-height:1.24;gap:1.6cqw;min-height:7.4cqw;padding:1cqw 2.5cqw;white-space:normal;word-break:keep-all}
+#roomTalk[data-side] b{color:#814d06;font-weight:805;border-right:1px solid #e4d7c1;padding-right:1.6cqw;white-space:nowrap}
+#roomTalk[data-side] .ic{flex:none}
+#roomTalk[data-side]::after{left:var(--speaker-x);transform:translateX(-50%)}
+#roomTalk[data-side="below"]::after{top:auto;bottom:calc(100% - 1px);border-color:transparent transparent #fffdf6}
+#roomTalk[data-side="above"]{transform:translateY(-100%)}
+#roomTalk:is([data-side="left"],[data-side="right"]){transform:translateY(-50%)}
+#roomTalk:is([data-side="left"],[data-side="right"]) a{display:grid;grid-template-columns:1fr auto;gap:.45cqw;width:39.5cqw;font-size:3.25cqw;padding:1.2cqw 2.4cqw;border-radius:3cqw;text-align:left;transform:none}
+#roomTalk:is([data-side="left"],[data-side="right"]) b{border:0}
+#roomTalk:is([data-side="left"],[data-side="right"]) span{grid-row:2;grid-column:1/-1}
+#roomTalk[data-side="left"] a{transform:translateX(-100%)}
+#roomTalk[data-side="left"]::after{top:50%;border-color:transparent transparent transparent #fffdf6;transform:translate(-1px,-50%)}
+#roomTalk[data-side="right"]::after{top:50%;border-color:transparent #fffdf6 transparent transparent;transform:translate(calc(-100% + 1px),-50%)}
+.briefMarkets,.quickFund,#roundTable{border-radius:21px;margin-top:17px;overflow:hidden}
+.briefMarkets{background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line);padding:13px var(--gutter) 4px}
+.briefControls{gap:6px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.briefSwitch{background:var(--pale);border-radius:13px;padding:3px;gap:3px}
+.briefSwitch button{padding:6px 16px;min-height:37px;line-height:1.25;border-radius:10px;color:var(--muted);font-weight:695;font-size:.94rem}
+.briefSwitch [aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 7px #0e213b14}
+#briefReplay{font-size:.91rem;gap:5px;font-weight:695;color:var(--accent);min-height:42px}
+#briefReplay .ic{width:1.15em}
+.briefEntry{padding:15px 0;gap:15px}
+.briefEntry+.briefEntry{border-top:1px solid var(--line)}
+.briefEntry img{width:53px;aspect-ratio:1;object-fit:contain}
+.briefEntry>span{flex:auto}
+.briefEntry strong{font-size:1.12rem;font-weight:755;flex-wrap:wrap;gap:4px 9px}
+.briefEntry .light{font-size:.84rem;padding:3px 8px;line-height:1.35;white-space:nowrap}
+.briefEntry small{display:block;font-size:.915rem;margin-top:4px}
+.briefEntry>.ic{color:var(--muted);width:23px;margin-right:3px}
+.briefEntry:hover strong,.lobbyRoster a:hover strong,.briefTop a:hover{text-decoration:underline;text-underline-offset:3px}
+.quickFund{background:linear-gradient(118deg,#10243d,#1b3a5d);color:white;padding:10px var(--gutter) 2px;box-shadow:var(--shadow)}
+.fundLabel{gap:10px;flex-wrap:wrap}
+.fundLabel>span{font-size:1.03rem;font-weight:705}
+.fundLabel small{color:#c7d9ef;font-size:.89rem}
+.fundLabel button{margin-left:auto;gap:5px;color:#d4e2f0;font-size:.89rem;font-weight:600;min-height:41px}
+.fundLabel button .ic,.fundMore .ic{width:1.12em}
+.fundNumbers{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;padding:11px 0 17px}
+.fundNumbers span{font-size:.93rem;color:#c2d4e9;text-align:center}
+.fundNumbers span+span{border-left:1px solid #ffffff27}
+.fundNumbers b{display:block;font-size:clamp(1.4rem,2.24vw,1.95rem);line-height:1.28;font-weight:760;letter-spacing:-.045em;color:white;margin-top:3px}
+.fundNumbers span:first-child b{color:var(--badgeGold)}
+.fundMore{border-top:1px solid #ffffff28;min-height:48px;font-size:.92rem;color:#ffe0a1;font-weight:640}
+.fundMore span{gap:6px}
+.fundMore span:first-child{color:#e0edf9}
+.lobbyRoster{margin-top:24px}
+.lobbyRoster .briefTop a{font-size:.94rem;font-weight:660;color:var(--accent);min-height:42px;display:grid;place-items:center}
+.snaps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:6px}
+.snap{display:flex;flex-direction:column;gap:9px;text-align:center;align-items:center}
+.snapArt{width:100%;aspect-ratio:1.26;position:relative;border-radius:16px;overflow:hidden;background:var(--pale)}
+.snapArt img{position:absolute;inset:0;object-fit:cover}
+.snap:nth-child(1) img{object-position:17% 55%}
+.snap:nth-child(2) img{object-position:88% 55%}
+.snap:nth-child(4) img{object-position:4% 45%}
+.snap strong{font-size:1rem;display:block}
+.snap small{display:block;font-size:.84rem;margin-top:3px}
+#roundTable{background:var(--card);border:1px solid var(--line);padding:16px var(--gutter) 4px}
+#boardWords{gap:15px;min-height:76px}
+#boardWords img{width:61px;height:61px;object-fit:contain}
+#boardWords b{font-size:.91rem;color:var(--accent);font-weight:740}
+#boardWords p{font-size:1.06rem;font-weight:700;line-height:1.44}
+.meetButtons{margin-top:10px;border-top:1px solid var(--line)}
+.meetButtons button{font-size:.94rem;min-height:42px;font-weight:695}
+.meetButtons span{color:var(--muted);font-size:.91rem}
+.annualPair{gap:8px 14px;flex-wrap:wrap;line-height:1.4;font-size:.95rem;margin:1px 0 12px;color:var(--muted)}
+.annualPair b{color:var(--ink);font-size:1.04em}
+.annualPair>span{font-weight:670;color:var(--ink)}
+/* Archive comparison. The cursor is snapped to one of the six dated marks. */
+.flowChart{cursor:crosshair}
+.flowChart:after{content:'';position:absolute;inset:0 auto 0 var(--probe-x,100%);width:1px;background:#ffe1ac88;pointer-events:none}
+.curveMark.inspected{z-index:2;box-shadow:0 0 0 4px #ffffff40}
+.rowDetails tr.inspected{background:#ffffff13}
+.performancePicker{border-top:1px solid #ffffff30;padding:8px 0 14px}
+.performancePicker label{display:flex;align-items:center;gap:17px;font-size:.9rem;color:#e2ecf9;min-height:40px}
+.performancePicker input{flex:1;height:35px;cursor:pointer;accent-color:var(--badgeGold);margin:0}
+.performancePicker input:focus-visible{outline:2px solid var(--badgeGold);outline-offset:2px}
+.performancePicker output{display:flex;align-items:center;flex-wrap:wrap;gap:5px 13px;color:#fff;font-size:.93rem;font-weight:655}
+.performancePicker output span:first-child{color:#cedbeb}
+.performancePicker output span:last-child{color:var(--badgeGold)}
+.chartLegendTop{flex-wrap:wrap;gap:9px}
+@media(min-width:761px){
+ .roomVista{position:sticky;top:18px}
+ .inLobby .roomVista{max-width:calc((100svh - 44px)*.7194);justify-self:center}
+}
+@media(min-width:761px) and (max-width:1000px){
+ nav{gap:clamp(11px,1.85vw,19px)}
+ header .tools{gap:0}
+ header .tools .circle{width:34px;height:38px}
+ .foyer{grid-template-columns:44% minmax(0,1fr);gap:16px}
+ .headquarters{--gutter:16px}
+ .snaps{gap:7px}
+ .briefPane>.briefTop h1{font-size:1.51rem}
+ .briefTop button{font-size:.91rem;padding:7px 12px}
+ .briefEntry{gap:10px}
+ .briefEntry img{width:43px}
+ .fundNumbers b{font-size:1.4rem}
+ .fundLabel{gap:6px}
+}
+@media(max-width:760px){
+ nav{gap:0}
+ main.headquarters{width:min(100%,540px);margin-top:0;--gutter:16px}
+ .inLobby header{height:0;border:0}
+ .inLobby header .brand{display:none}
+ .inLobby header .shell{height:0;position:relative;width:min(100%,540px)}
+ .inLobby .tools{position:absolute;z-index:6;top:10px;right:10px;gap:4px}
+ .inLobby .tools .circle{background:#0d1929c9;color:white;width:36px;height:36px;backdrop-filter:blur(9px)}
+ .inLobby .tools #guide{display:none}
+ .inLobby .foyer{display:block}
+ .roomVista{border-radius:0}
+ .briefPane{position:relative;margin-top:-2.4%;border-radius:24px 24px 0 0;background:var(--bg);padding:17px clamp(12px,4vw,22px) 0;z-index:4}
+ .briefTop h1{font-size:1.43rem;letter-spacing:-.045em}
+ .briefTop button{font-size:.92rem;min-height:41px;padding:8px 13px;gap:4px}
+ .briefTop h2{font-size:1.24rem}
+ .briefMarkets,.quickFund,#roundTable{margin-top:13px;border-radius:19px}
+ .briefMarkets{padding-top:10px}
+ .briefSwitch button{padding-inline:12px;min-height:34px;font-size:.88rem}
+ .briefEntry{padding:12px 0;gap:10px}
+ .briefEntry img,#boardWords img{width:44px;height:44px}
+ .briefEntry strong{font-size:1rem}
+ .briefEntry small,.fundMore,.fundLabel small,.fundLabel button,#briefReplay{font-size:.865rem}
+ .fundNumbers span{font-size:.88rem}
+ .fundNumbers b{font-size:clamp(1.22rem,5.6vw,1.51rem)}
+ .snaps{gap:7px}
+ .snapArt{aspect-ratio:1.02;border-radius:14px}
+ .snap strong{font-size:.93rem}
+ .snap small{font-size:.8rem}
+ .lobbyRoster{margin-top:15px}
+ .lobbyRoster .briefTop a{font-size:.87rem}
+ #boardWords p{font-size:1rem}
+ .annualPair{font-size:.89rem;gap:5px 9px}
+ .performancePicker output{font-size:.88rem;gap:5px 10px}
+ nav a .ic{width:min(48px,14vw)}
+ .tools{gap:3px}
+ .tools .circle{width:35px}
+ header .brand{gap:6px}
+}
+@media(max-width:370px){
+ .headquarters .briefPane{--gutter:12px}
+ .briefTop h1{font-size:1.28rem}
+ .briefSwitch button{padding-inline:9px}
+ .briefEntry>.ic{display:none}
+ .briefEntry strong{font-size:.96rem}
+ .briefEntry small{font-size:.82rem}
+ .briefTop button{padding-inline:10px}
+ .snap small{font-size:.78rem;overflow-wrap:anywhere}
+ .snap strong{font-size:.88rem}
+ #briefReplay,.fundLabel button,.fundLabel small,.fundMore{font-size:.82rem}
+ .fundLabel{gap:5px}
+ .fundNumbers b{font-size:1.21rem}
+ .tools .circle{width:32px}
+ header .brand{font-size:1rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-still]) .dispatch>*{animation:deskCue .23s ease-out}
+ html:not([data-still]) #roomTalk>*{animation:greet .25s ease-out}
+ @keyframes deskCue{from{opacity:.55;translate:0 1.6cqw}to{opacity:1;translate:none}}
+ @keyframes greet{from{opacity:.52;translate:0 1cqw}to{opacity:1;translate:none}}
+}
+[data-still] *,[data-still] *:after,[data-still] *:before{animation:none!important;transition:none!important}
+.filmFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stageSpot{z-index:1}
+/* Keep the risk line on the same projected surface as the figures. */
+.dispatch>a{gap:1.3cqw}
+.broadcastRisk{display:flex;align-items:center;gap:1.05cqw;color:var(--badgeGold);font-size:3.64cqw;line-height:1.19;font-weight:610;letter-spacing:-.023em}
+.broadcastRisk .ic{width:3.75cqw;height:3.75cqw}
+.openPerf .ic{margin-left:auto}
+.openPerf{white-space:nowrap}
+.performancePicker input{min-width:0}
+.flowFig figcaption b{font-variant-numeric:tabular-nums}
+

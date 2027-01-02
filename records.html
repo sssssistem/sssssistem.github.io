@@ -1,0 +1,141 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신호 기록 · 시스템 트레이딩</title>
+<link rel="stylesheet" href="assets/site.css?v=007dc58e">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icons/icon-192.png?v=0e20ed88">
+<script src="assets/site.js?v=fef033ea"></script>
+<style>
+#book>:not(.pagetabs){width:100%;max-width:790px}
+#book{font-variant-numeric:tabular-nums;letter-spacing:-.02em;overflow-wrap:anywhere}
+#book :is(button,select,input){font:inherit;color:inherit;background:transparent;border:0;min-height:42px;cursor:pointer}
+#book .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#book .rail.horizons{display:grid;grid-template-columns:repeat(3,1fr)}
+#book .rail{display:flex;border-radius:13px;padding:4px;background:var(--sunk)}
+#book .rail button{flex:1;border-radius:10px;color:var(--muted);font-size:14px;font-weight:650}
+#book .rail [aria-pressed=true]{background:var(--panel);color:var(--accent-ink);box-shadow:0 1px 5px #14284512}
+#book h1{font-size:23px}#book h2{font-size:18px;margin:0}
+#book small,#book .quiet{font-size:13px;color:var(--muted);line-height:1.6}
+#book .paper{background:var(--panel);border-radius:20px;padding:18px 16px;border:1px solid var(--line)}
+#book .paper>*+*{margin-top:15px}
+#book select{background:var(--panel);font-weight:700}
+#book .bigret{font-size:clamp(28px,8vw,42px);line-height:1.4;letter-spacing:-.05em}
+#book .balance{display:flex;height:7px;background:var(--line);border-radius:8px;overflow:hidden}
+#book .trade{display:grid;grid-template-columns:43px minmax(55px,1fr) 28% 73px 10px;width:100%;align-items:center;text-align:left;gap:4px;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+#book .trade strong{text-align:right}
+.plotbar{height:25px;position:relative;background:linear-gradient(90deg,transparent 49%,var(--line) 49% 51%,transparent 51%)}
+.plotbar i{position:absolute;top:8px;height:9px;border-radius:8px}
+#book .days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:14px}
+#book .days button{padding:0;min-width:0;border-radius:12px;position:relative}
+#book .days button.has{background:color-mix(in srgb,#1ba588 12%,var(--panel));color:var(--accent-ink);font-weight:700}
+#book .days .has:after{content:'';width:4px;height:4px;background:currentColor;position:absolute;bottom:4px;left:calc(50% - 2px);border-radius:99px}
+#book .days button[aria-pressed=true]{background:#087660;color:white}
+#book button:disabled{opacity:.36;cursor:default}
+#book .results{display:grid;grid-template-columns:repeat(3,1fr);row-gap:12px;text-align:center;margin:18px 0}
+.results b{display:block;font-size:clamp(15px,4.5vw,21px)}
+.results div+div{border-left:1px solid var(--line)}
+#book article{border-top:1px solid var(--line);padding-top:18px}
+#book .tag{color:var(--accent-ink);font-weight:700;font-size:14px}
+#book .footnote{padding:14px;background:var(--sunk);border-radius:13px}
+#book button:focus-visible{outline:2px solid var(--accent)}
+#book #result{scroll-margin-top:8px}
+</style></head><body><main class="page" id="book">
+<div class="row"><h1>신호 기록</h1><small id="stamp"></small></div>
+<div class="rail"><button data-tab="0" aria-pressed="true">성과 확정</button><button data-tab="2" aria-pressed="false">추적 중</button><button data-tab="1" aria-pressed="false">신호 캘린더</button></div>
+<section id="result" class="paper">기록을 불러오고 있어요.</section>
+<details class="quiet footnote"><summary>집계 기준과 주의사항</summary>현재 분석 대상 종목에서 90점 이상으로 시작한 구간을 한 건으로 셉니다. 보유 기간은 거래일 기준입니다. 상승·하락은 신호일 종가를 기준으로 각 기간의 종가를 비교합니다. 60점 미만으로 내려가기 전의 반복 신호는 같은 구간입니다. 기간별 평균은 해당 수익률이 있는 신호의 단순 평균이며, 0%는 보합입니다. 수익률에는 배당이 들어 있고, 시장 대비는 배당을 넣은 S&amp;P 500 ETF(SPY)와 같은 날짜로 비교합니다. 과거 시세로 계산한 결과로 실계좌 수익률과 다릅니다. 현재 구성 종목을 사용해 과거 상장폐지 종목 등이 빠질 수 있습니다.</details>
+</main><script>
+(()=>{
+const q=id=>document.getElementById(id),out=q('result'),esc=MD.esc
+let data,year,years,month,day,tab=location.hash==="#calendar"?1:0,period=120,limit=25
+const fmt=v=>Number.isFinite(v)?MD.pct(v,1):'집계 전',tone=v=>v>0?'up':v<0?'dn':'quiet'
+const periods=()=>data.rows.every(r=>r[10])?[1,5,20,60,120,250]:[60,120,250]
+const val=(r,p)=>r[10]?.[p]?.[0]??r[{60:3,120:4,250:5}[p]]
+function forwardDetail(r){
+ const f=r[10]?.[period]
+ if(!f)return ''
+ const similar=data.rows.filter(x=>x[0]===r[0]&&x[1]<r[1]&&Number.isFinite(val(x,period))).slice(0,3)
+ return '<p class="quiet">'+period+'거래일 종가 기준 · 최대 상승 '+fmt(f[1])+' · 최대 하락 '+fmt(f[2])+
+  (Number.isFinite(f[3])?'<br>S&P 500(배당 포함) 대비 '+MD.signed(f[3],2)+'%p':'')+
+  (similar.length?'<br>같은 종목 과거 신호의 현재까지 확정된 결과 · '+similar.map(x=>esc(x[1])+' '+fmt(val(x,period))).join(' / '):'')+'</p>'
+}
+const rate=v=>'<b class="'+tone(v)+'">'+fmt(v)+'</b>'
+const rows=()=>data.rows.filter(r=>r[1].startsWith(year+'-'))
+function pick(date){month=date.slice(0,7);day=date}
+function chooseYear(y){year=y;limit=25;pick(rows()[0]?.[1]||y+'-12-01')}
+function yearSelect(){return '<select aria-label="신호 발생 연도" id="year">'+years.map(y=>'<option '+(year===y?'selected':'')+' value="'+y+'">'+y+'년</option>').join('')+'</select>'}
+function report(){
+ const all=rows(),list=all.map(r=>val(r,period)).filter(Number.isFinite),n=list.length
+ // 초록불이 하나도 없던 해(2013·2017)와 새해 첫 신호 전 (2026-12-27)
+ if(!all.length)return '<div class="row"><h2>'+yearSelect()+' 초록불</h2><small>신호 0건</small></div><p class="quiet">이 해에는 90점 이상인 종목이 없어요.</p>'
+ const visible=all.filter(r=>Number.isFinite(val(r,period))===(tab===0))
+ const avg=n?list.reduce((a,b)=>a+b,0)/n:null,max=Math.max(1,...list.map(Math.abs))
+ const gaps=all.map(r=>r[10]?.[period]?.[3]).filter(Number.isFinite)
+ const drops=all.filter(r=>Number.isFinite(r[4])&&Number.isFinite(r[6])&&r[6]<0).sort((a,b)=>a[6]-b[6])
+ const worst=drops.length?drops[0][6]:null
+ const up=list.filter(x=>x>0).length,down=list.filter(x=>x<0).length
+ return '<div class="row"><h2>'+yearSelect()+' 초록불</h2><small>신호 '+all.length+'건</small></div>'+
+ '<div class="rail horizons">'+periods().map(p=>'<button data-period="'+p+'" aria-pressed="'+(p===period)+'">'+p+'일</button>').join('')+'</div>'+
+ '<div class="row"><div><small>확정 신호 평균 수익률</small><div class="bigret">'+rate(avg)+'</div></div><div style="text-align:right"><b>상승 '+up+' · 하락 '+down+'</b><br><small>보합 '+(n-up-down)+' · 추적 중 '+(all.length-n)+'건</small></div></div>'+
+ '<div class="row"><small>'+period+'일 후 상승 비율 · 확정 '+n+'건</small><b>'+(n?(100*up/n).toFixed(1)+'%':'—')+'</b></div>'+
+ (gaps.length?'<div class="row"><small>S&P 500(배당 포함) 대비 평균 · '+gaps.length+'건</small><b>'+MD.signed(gaps.reduce((a,b)=>a+b,0)/gaps.length,2)+'%p</b></div>':'')+
+ (period===120&&worst!==null?'<div class="row"><small>120일 내 최대 추가 하락<br>'+esc(drops[0][0])+' · '+MD.md(drops[0][1])+' 신호</small>'+rate(worst)+'</div>':'')+
+ '<div class="balance"><i style="width:'+100*up/(n||1)+'%;background:#df6a71"></i><i style="width:'+100*down/(n||1)+'%;background:#638cd5"></i></div>'+
+ '<div class="row"><h2>'+(tab===2?'추적 중':'성과 확정')+' '+visible.length+'건</h2><button class="tag" data-tab="1">날짜별로 보기 ›</button></div><div>'+
+ (!visible.length?'<p class="quiet">해당 기간의 '+(tab===2?'추적 중인':'확정된')+' 신호가 없어요.</p>':'')+
+ (tab===2?'<p class="quiet">신호일 종가부터 최근 종가까지의 변동률입니다. 일별 자료가 없으면 신호가 발생한 주의 마지막 종가를 사용하고 주간 기준일을 표시합니다.</p>':'')+
+ visible.slice(0,limit).map(r=>{
+ if(tab===2){
+  const ok=r[8]>0&&Number.isFinite(r[9])
+  const base=ok?(r[7]===r[1]?'신호일':'주간 '+MD.md(r[7]))+' $'+r[8].toFixed(2)+' → $'+r[9].toFixed(2):'가격 확인 중'
+  return '<button style="width:100%;padding:13px 0;border-top:1px solid var(--line);text-align:left" class="row" data-date="'+r[1]+'" data-stock="'+esc(r[0])+'"><span><b>'+esc(r[0])+'</b> · '+MD.md(r[1])+' 신호<br><small>'+base+'</small></span><strong>'+(ok?rate(100*(r[9]/r[8]-1)):'—')+' ›</strong></button>'
+ }
+ const v=val(r,period),w=Number.isFinite(v)?Math.abs(v)*49/max:0
+ return '<button class="trade" data-date="'+r[1]+'" data-stock="'+esc(r[0])+'"><small>'+MD.md(r[1])+'</small><b>'+esc(r[0])+'</b><span class="plotbar"><i style="width:'+w+'%;'+(v<0?'right:50%;background:#638cd5':'left:50%;background:#df6a71')+'"></i></span><strong>'+rate(v)+'</strong>›</button>'
+ }).join('')+'</div>'+(limit<visible.length?'<button class="tag" data-more="1">더 보기 · '+limit+' / '+visible.length+'</button>':'')
+}
+function calendar(stock){
+ const y=+year,m=+month.slice(-2),subset=rows().filter(r=>r[1].startsWith(month))
+ const dates=new Set(subset.map(r=>r[1])),first=new Date(Date.UTC(y,m-1,1)).getUTCDay(),last=new Date(Date.UTC(y,m,0)).getUTCDate()
+ let html='<div class="row"><h2>'+yearSelect()+' '+m+'월</h2><div>'
+ for(const k of [-1,1]){
+ const dest=new Date(Date.UTC(y,m-1+k,1)).toISOString().slice(0,7)
+ html+='<button style="width:42px;font-size:24px" aria-label="'+(k<0?'이전 달':'다음 달')+'" data-month="'+dest+'" '+(dest>data.date.slice(0,7)||dest<data.rows.at(-1)[1].slice(0,7)?'disabled':'')+'>'+(k<0?'‹':'›')+'</button>'
+ }
+ html+='</div></div><div class="days">'+[...'일월화수목금토'].map(v=>'<small>'+v+'</small>').join('')+'<i></i>'.repeat(first)
+ for(let i=1;i<=last;i++){
+ const date=month+'-'+String(i).padStart(2,'0')
+ html+='<button data-date="'+date+'" class="'+(dates.has(date)?'has':'')+'" aria-label="'+i+'일 '+(dates.has(date)?'초록불 시작':'')+'" aria-pressed="'+(day===date)+'" '+(date>data.date?'disabled':'')+'>'+i+'</button>'
+ }
+ const selected=subset.filter(r=>r[1]===day).sort((a,b)=>Number(b[0]===stock)-Number(a[0]===stock))
+ html+='</div><div class="row"><small>● 초록불 시작일</small><b class="tag">이달 '+subset.length+'건</b></div><h2>'+m+'월 '+Number(day.slice(-2))+'일 · '+selected.length+'건</h2>'
+ if(!selected.length)html+='<p class="quiet">이날 시작한 신호가 없어요.</p>'
+ return html+'<div class="rail horizons">'+periods().map(p=>'<button data-period="'+p+'" aria-pressed="'+(p===period)+'">'+p+'일</button>').join('')+'</div>'+selected.map(r=>'<article><div class="row"><a class="tag" href="stocks.html#'+encodeURIComponent(r[0])+'">'+esc(r[0])+' ›</a><small>구간 최고 '+r[2]+'점</small></div><div class="results">'+periods().map(p=>'<div><small>'+p+'일 후</small>'+rate(val(r,p))+'</div>').join('')+'</div><div class="row quiet">120일 내 최대 추가 하락 (현재까지)'+(r[6]!==null&&r[6]>=0?'<b>없음</b>':rate(r[6]))+'</div>'+forwardDetail(r)+'</article>').join('')
+}
+function render(stock){
+ document.querySelectorAll('#book [data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.tab===tab)))
+ out.innerHTML=tab===1?calendar(stock):report()
+ q('year').onchange=e=>{chooseYear(e.target.value);render()}
+}
+q('book').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!data||!b||b.disabled)return
+ const d=b.dataset,fromRow=!!d.stock
+ if(d.tab!==undefined){tab=+d.tab;limit=25}
+ else if(d.period){period=+d.period;limit=25}
+ else if(d.date){pick(d.date);tab=1}
+ else if(d.month){year=d.month.slice(0,4);limit=25;pick(rows().find(r=>r[1].startsWith(d.month))?.[1]||d.month+'-01')}
+ else if(d.more)limit+=25
+ else return
+ render(d.stock)
+ if(fromRow)out.scrollIntoView({block:'start'})
+})
+MD.json('data/records.json').then(d=>{
+ if(!d.rows?.length||d.rows.some(r=>!Array.isArray(r)||r.length<7||r[1]>d.date||!Number.isFinite(r[2])||r[2]<d.entry||r[2]>100||r.slice(3,7).some(v=>v!==null&&(!Number.isFinite(v)||v< -100))))throw Error()
+ d.rows.sort((a,b)=>b[1].localeCompare(a[1])||a[0].localeCompare(b[0]))
+ data=d
+ const top=+d.date.slice(0,4),low=+d.rows.at(-1)[1].slice(0,4)
+ years=Array.from({length:top-low+1},(_,i)=>String(top-i))   // 신호가 없던 해도 넣음: 빠지면 달을 넘길 때 연도가 엉뚱하게 보임
+ q('stamp').textContent=d.date+' · '+d.count+'종목'+(MD.oldClose(d.date)?' · 갱신 확인 필요':'')
+ chooseYear(d.rows[0][1].slice(0,4));render()
+}).catch(()=>{out.innerHTML='기록을 불러오지 못했어요. <a href="records.html">다시 시도</a>'})
+})()
+</script></body></html>

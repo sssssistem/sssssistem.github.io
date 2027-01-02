@@ -1,0 +1,47 @@
+/* Brief notices share the site's navy and gold. No overlay on the data or animation. */
+:root{--risk-ink:#785015;--risk-rule:#ded4bb;--risk-surface:#fffaed}
+:root[data-night]{--risk-ink:#ffda8b;--risk-rule:#534832;--risk-surface:#28282e}
+button.riskNotice,.crossInfo .riskNotice{
+ width:100%;min-width:0;display:block;white-space:normal;text-align:left;
+ border-radius:15px;padding:13px 17px;margin-top:14px;background:var(--risk-surface);
+ border:1px solid var(--risk-rule);font-weight:500;line-height:1.45;
+ color:var(--ink);letter-spacing:-.026em;text-wrap:pretty
+}
+.riskNotice .riskTitle{display:grid;grid-template-columns:auto minmax(0,1fr) max-content;align-items:baseline;gap:7px;color:var(--risk-ink);line-height:1.42;font-size:1rem}
+.riskTitle b{font-weight:740;text-wrap:balance;overflow-wrap:anywhere}
+.riskTitle .ic{align-self:start;margin-top:.1em}
+.riskTitle .ic,.stockRisk .ic{width:1.14rem;height:1.14rem}
+.riskNotice .riskMore{margin-left:auto;font-size:.875rem;font-weight:590;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.riskNotice:hover .riskMore{font-weight:740}
+.riskNotice .riskCopy{display:block;font-size:.9375rem;margin-top:4px}
+:is(.crossInfo,.lampPanel) button.riskNotice{
+ padding:12px 0 0;border:0;border-top:1px solid #ffffff29;color:#e1e9f6;
+ border-radius:0;background:none;margin-top:14px;--risk-ink:#ffda8b
+}
+.lampPanel button.riskNotice{margin:6px 0 14px}
+.riskDialog .riskIntro{display:flex;align-items:flex-start;background:var(--risk-surface);gap:11px;padding:16px;border-radius:15px}
+.riskIntro .ic{margin-top:.12em}
+.riskIntro .ic,.riskIntro b,.stockRisk .ic{color:var(--risk-ink)}
+.riskDialog .riskIntro p{color:var(--ink)}
+.riskDialog .guide p{font-size:1rem}
+.stockRisk{display:flex;gap:8px;align-items:flex-start;margin:0 2px 15px;color:var(--ink);font-size:.9375rem;line-height:1.5}
+.stockRisk .ic{margin-top:.14em}
+.reading-note strong{display:block;font-size:1rem;color:var(--ink);margin-bottom:3px;font-weight:700}
+#newsLines .riskNotice{margin:5px 0 12px}
+.reportCol>.riskNotice{margin-bottom:14px}
+.reportCol>.sideNote+.riskNotice{margin-top:8px}
+@media(max-width:760px){
+ button.riskNotice,.crossInfo .riskNotice{padding:12px 13px}
+ :is(.crossInfo,.lampPanel) button.riskNotice{padding-top:10px;margin-top:10px}
+ .riskNotice .riskTitle{font-size:.96rem}
+ .riskNotice .riskCopy{font-size:.91rem}
+ .riskDialog .riskIntro{padding:13px;gap:8px}
+}
+@media(max-width:360px){
+ .riskNotice .riskTitle{gap:5px;font-size:.91rem}
+ .riskNotice .riskCopy{font-size:.875rem}
+}
+.riskDates{margin:10px 0 0;font-size:.9375rem}
+.riskDates div{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 8px;padding:9px 0;border-top:1px solid var(--line)}
+.riskDates dt{color:var(--muted)}
+.riskDates dd{margin:0;font-weight:660}
